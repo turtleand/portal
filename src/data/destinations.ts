@@ -14,7 +14,7 @@ export const destinations = [
   {
     "id": "atlas",
     "name": "AI Atlas",
-    "href": "https://atlas.turtleand.com/",
+    "href": "https://atlas.turtleand.com/islands/",
     "source": "https://github.com/turtleand/ai-atlas"
   },
   {

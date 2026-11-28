@@ -5,7 +5,7 @@
 ## Principal Spaces
 - [Growth](https://growth.turtleand.com/): Reflective writing about AI, understanding, critical thinking and human agency
 - [Handbook](https://handbook.turtleand.com/): Practical principles for human–AI collaboration
-- [AI Atlas](https://atlas.turtleand.com/): A visual map of AI tools and related explorations
+- [AI Atlas](https://atlas.turtleand.com/islands/): A visual map of AI tools and related explorations
 - [Chronicle](https://chronicle.turtleand.com/): Authored interactive narrative about human agency and our evolving relationship with AI
 
 ## Technical Writing
