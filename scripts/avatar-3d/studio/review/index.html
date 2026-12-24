@@ -85,6 +85,38 @@
   <button id="copy" class="primary"><i data-icon="copy"></i><span data-t="copy"></span></button>
   <textarea id="selection" readonly hidden data-label="selection"></textarea>
 </dialog>
+<template id="card-template">
+  <article>
+    <img class="poster" alt="">
+    <div tabindex="0" class="viewport-control" role="group"></div>
+    <div class="set-head">
+      <div class="set-title"><b></b><h2></h2></div>
+      <button class="expand" data-icon="expand"></button>
+    </div>
+    <div class="set-footer">
+      <p></p>
+      <div class="set-actions">
+        <a download href="#"><i data-icon="download"></i>GLB</a>
+        <button class="pick"><i data-icon="star"></i><span></span></button>
+      </div>
+    </div>
+  </article>
+</template>
+<template id="stage-template">
+  <button>
+    <img alt="">
+    <span><small></small><span class="nav-name"></span></span>
+    <em hidden></em>
+  </button>
+</template>
+<template id="choice-template">
+  <div class="row">
+    <button><img alt=""><span></span></button>
+  </div>
+</template>
+<template id="icon-template">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path></path></svg>
+</template>
 <script type="application/json" id="assets">@@ART@@</script>
 <script>@@SCRIPT@@</script>
 </body>

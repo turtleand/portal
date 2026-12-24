@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { manifest } from '../qa/shared.mjs';
 import { openBrowser, waitForStage } from './browser.mjs';
 import { output } from './export.cjs';
+import { markup } from './package.cjs';
 
 const url = pathToFileURL(path.join(output, 'Turtleand-3D.html')).href;
 const browser = await openBrowser();
@@ -390,6 +391,26 @@ async function resolution() {
   await page.close();
 }
 
+async function literalMetadata(page) {
+  const name = 'Wildwood <b>study</b> & "detail"';
+  const version = 'v1 <em>draft</em>';
+  const original = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E';
+  const item = { ...manifest[0], version, original, sets: { B: {} } };
+  await page.setContent(markup({ names: { B: name }, stages: [item] }));
+  assert.equal(await page.textContent('#panels h2'), name);
+  assert.equal(await page.textContent('#timeline small'), version);
+  for (const selector of ['#timeline img', '#choices img']) {
+    assert.equal(await page.getAttribute(selector, 'src'), original);
+  }
+  await page.click('#language');
+  await page.click('#picks');
+  const vote = page.locator('[data-vote="B"]');
+  assert.equal(await vote.getAttribute('aria-label'), item.titleEs + ' · ' + name);
+  await vote.click();
+  assert.equal(await vote.getAttribute('aria-pressed'), 'true');
+  record('Set names, versions and quoted image sources remain literal across language and pick changes');
+}
+
 async function fallback() {
   const page = await open({ disabled: true });
   await capture(page, 'fallback');
@@ -403,8 +424,9 @@ async function fallback() {
   }
   await pickAndDownload(page, 5, 'B');
   await checkPage(page);
-  await page.close();
   record('All 18 WebGL-disabled posters, picks and model download');
+  await literalMetadata(page);
+  await page.close();
 }
 try {
   await desktop();

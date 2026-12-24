@@ -145,10 +145,12 @@ const paths = {
   download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   copy: 'M9 9h11v12H9zM5 15H3V3h12v2',
 };
-const icon = (name) =>
-  '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' +
-  paths[name] +
-  '"/></svg>';
+const clone = (selector) => $(selector).content.firstElementChild.cloneNode(true);
+function setIcon(el, name) {
+  const svg = clone('#icon-template');
+  svg.querySelector('path').setAttribute('d', paths[name]);
+  el.replaceChildren(svg);
+}
 const t = (key) => locales[language][key];
 const title = (stage) => (language === 'es' ? stage.titleEs : stage.title);
 const label = (el, value) => {
@@ -157,52 +159,36 @@ const label = (el, value) => {
 };
 const pressed = (el, value) => el.setAttribute('aria-pressed', String(value));
 
-$('#panels').innerHTML = sets
-  .map(
-    (set) =>
-      '<article data-set="' +
-      set +
-      '">' +
-      '<img class="poster" alt=""><div tabindex="0" class="viewport-control" role="group"></div>' +
-      '<div class="set-head"><div class="set-title"><b>' +
-      set +
-      '</b><h2>' +
-      names[set] +
-      '</h2></div><button class="expand" data-icon="expand"></button></div>' +
-      '<div class="set-footer"><p data-t="' +
-      set +
-      '"></p><div class="set-actions"><a download href="#"><i data-icon="download"></i>GLB</a>' +
-      '<button class="pick"><i data-icon="star"></i><span></span></button></div></div></article>',
-  )
-  .join('');
-const cards = $$('article');
-for (const el of $$('[data-icon]')) el.innerHTML = icon(el.dataset.icon);
-$('#timeline').innerHTML = stages
-  .map(
-    (s, i) =>
-      '<button data-index="' +
-      i +
-      '"><img alt="" src="' +
-      s.original +
-      '"><span><small>' +
-      s.version +
-      '</small><span class="nav-name"></span></span><em hidden></em></button>',
-  )
-  .join('');
-$('#choices').innerHTML = stages
-  .map(
-    (s, i) =>
-      '<div class="row"><button data-index="' +
-      i +
-      '"><img alt="" src="' +
-      s.original +
-      '"><span></span></button>' +
-      sets
-        .map((set) => '<button data-vote="' + set + '" data-stage="' + i + '">' + set + '</button>')
-        .join('') +
-      '</div>',
-  )
-  .join('');
+// Keep the embedded artwork and labels separate from the review's markup.
+const cards = sets.map((set) => {
+  const card = clone('#card-template');
+  card.dataset.set = set;
+  card.querySelector('b').textContent = set;
+  card.querySelector('h2').textContent = names[set];
+  card.querySelector('p').dataset.t = set;
+  return card;
+});
+$('#panels').append(...cards);
+for (const el of $$('[data-icon]')) setIcon(el, el.dataset.icon);
+
+for (const [i, item] of stages.entries()) {
+  const entry = clone('#stage-template');
+  const row = clone('#choice-template');
+  for (const button of [entry, row.querySelector('button')]) {
+    button.dataset.index = i;
+    button.querySelector('img').src = item.original;
+  }
+  entry.querySelector('small').textContent = item.version;
+  for (const set of sets) {
+    const vote = document.createElement('button');
+    vote.dataset.vote = set;
+    vote.dataset.stage = i;
+    vote.textContent = set;
+    row.append(vote);
+  }
+  $('#timeline').append(entry);
+  $('#choices').append(row);
+}
 
 function picks() {
   $('#picks b').textContent = choices.size + '/' + stages.length;
@@ -240,7 +226,7 @@ function pick(i, set) {
 }
 function changeIcon(el, key, svg) {
   el.dataset.icon = svg;
-  el.innerHTML = icon(svg);
+  setIcon(el, svg);
   label(el, t(key));
 }
 function tools() {

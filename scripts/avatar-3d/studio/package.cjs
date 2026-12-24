@@ -43,8 +43,7 @@ function assets() {
     }),
   };
 }
-function markup() {
-  const art = assets();
+function markup(art = assets()) {
   const script = esbuild.buildSync({
     entryPoints: [path.join(__dirname, 'review/app.js')],
     format: 'iife',
