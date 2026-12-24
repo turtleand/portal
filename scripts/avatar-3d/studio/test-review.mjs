@@ -395,12 +395,12 @@ async function literalMetadata(page) {
   const name = 'Wildwood <b>study</b> & "detail"';
   const version = 'v1 <em>draft</em>';
   const original = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E';
-  const item = { ...manifest[0], version, original, sets: { B: {} } };
+  const item = { ...manifest[0], version, original, sets: { B: { poster: 'data:image/webp;base64,!!!!' } } };
   await page.setContent(markup({ names: { B: name }, stages: [item] }));
   assert.equal(await page.textContent('#panels h2'), name);
   assert.equal(await page.textContent('#timeline small'), version);
-  for (const selector of ['#timeline img', '#choices img']) {
-    assert.equal(await page.getAttribute(selector, 'src'), original);
+  for (const selector of ['#timeline img', '#choices img', '#original', '.poster']) {
+    assert.equal(await page.getAttribute(selector, 'src'), null);
   }
   await page.click('#language');
   await page.click('#picks');
@@ -408,7 +408,7 @@ async function literalMetadata(page) {
   assert.equal(await vote.getAttribute('aria-label'), item.titleEs + ' · ' + name);
   await vote.click();
   assert.equal(await vote.getAttribute('aria-pressed'), 'true');
-  record('Set names, versions and quoted image sources remain literal across language and pick changes');
+  record('Labels remain literal across language and pick changes, and invalid image sources are omitted');
 }
 
 async function fallback() {
@@ -416,9 +416,19 @@ async function fallback() {
   await capture(page, 'fallback');
   for (const i of manifest.keys()) {
     await page.click('#timeline [data-index="' + i + '"]');
+    const drawing = await page.getAttribute('#original', 'src');
+    assert.match(drawing, /^blob:/);
+    for (const container of ['#timeline', '#choices']) {
+      assert.equal(await page.getAttribute(container + ' [data-index="' + i + '"] img', 'src'), drawing);
+    }
     const list = await page.locator('.poster').evaluateAll(async (images) => {
       await Promise.all(images.map((img) => img.decode()));
-      return images.map((img) => img.src.startsWith('data:image/webp;') && img.naturalWidth >= 800);
+      return Promise.all(
+        images.map(async (img) => {
+          const blob = await (await fetch(img.src)).blob();
+          return img.src.startsWith('blob:') && blob.type === 'image/webp' && img.naturalWidth >= 800;
+        }),
+      );
     });
     assert.deepEqual(list, [true, true, true]);
   }

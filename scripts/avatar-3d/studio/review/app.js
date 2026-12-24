@@ -159,6 +159,25 @@ const label = (el, value) => {
 };
 const pressed = (el, value) => el.setAttribute('aria-pressed', String(value));
 
+// Only the two image formats embedded by the packager can become image sources.
+// Reuse each blob for the lifetime of this document, including repeated tours.
+const imageUrls = new Map();
+function embeddedImage(value, type) {
+  const prefix = 'data:' + type + ';base64,';
+  if (typeof value !== 'string' || !value.startsWith(prefix)) return null;
+  if (imageUrls.has(value)) return imageUrls.get(value);
+  const payload = value.slice(prefix.length);
+  if (payload.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(payload)) return null;
+  const source = URL.createObjectURL(new Blob([bytes(payload)], { type }));
+  imageUrls.set(value, source);
+  return source;
+}
+const drawings = stages.map((item) => embeddedImage(item.original, 'image/svg+xml'));
+function showImage(img, source) {
+  if (source) img.src = source;
+  else img.removeAttribute('src');
+}
+
 // Keep the embedded artwork and labels separate from the review's markup.
 const cards = sets.map((set) => {
   const card = clone('#card-template');
@@ -176,7 +195,7 @@ for (const [i, item] of stages.entries()) {
   const row = clone('#choice-template');
   for (const button of [entry, row.querySelector('button')]) {
     button.dataset.index = i;
-    button.querySelector('img').src = item.original;
+    showImage(button.querySelector('img'), drawings[i]);
   }
   entry.querySelector('small').textContent = item.version;
   for (const set of sets) {
@@ -275,7 +294,7 @@ function copy() {
     String(index + 1).padStart(2, '0') + ' / ' + String(stages.length).padStart(2, '0');
   const original = $('#original');
   original.style.cssText = referenceFrame(index);
-  original.src = stages[index].original;
+  showImage(original, drawings[index]);
   original.alt = title(stages[index]) + ' · 2D';
   cards.forEach((el) => {
     const name = names[el.dataset.set];
@@ -301,7 +320,8 @@ function showPosters() {
   $('#fallback').hidden = false;
   stage.setAttribute('aria-busy', 'false');
   for (const card of cards) {
-    card.querySelector('.poster').src = stages[index].sets[card.dataset.set].poster || stages[index].original;
+    const poster = stages[index].sets[card.dataset.set].poster;
+    showImage(card.querySelector('.poster'), embeddedImage(poster, 'image/webp') || drawings[index]);
     card.querySelector('.viewport-control').hidden = true;
   }
 }
