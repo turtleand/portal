@@ -139,6 +139,24 @@ test('a valid model assigned to the wrong identity or direction fails', () => {
   assert.throws(() => validateGlb(makeGlb('first-avatar', (gltf) => { gltf.nodes[0].extras.direction = 'Quiet Circuitry'; }), 'wrong-look.glb', manifest[0]), /selected art direction/);
 });
 
+test('the production Wildwood viewer requires the named pivots and two-stage eyelids', async () => {
+  const source = await readFile(new URL('../src/images/avatar/3d/turtleand-0.0.1.glb', import.meta.url));
+  const identity = { id: 'genesis-shell', version: 'v0.0.1', direction: 'Wildwood' };
+  validateGlb(source, 'Genesis', identity);
+  for (const [oldValue, replacement, message] of [
+    ['"Idle"', '"Rest"', /missing Wildwood Idle/],
+    ['"TailRig"', '"OldTail"', /missing Wildwood channel TailRig/],
+    ['"Half"', '"Gone"', /invalid eyelid targets/],
+  ]) {
+    const changed = Buffer.from(source);
+    const start = changed.indexOf(oldValue);
+    assert(start > 0);
+    assert.equal(oldValue.length, replacement.length);
+    changed.write(replacement, start);
+    assert.throws(() => validateGlb(changed, 'Genesis', identity), message);
+  }
+});
+
 test('optional idle clips accept core linear, step, and cubic-spline samples', () => {
   assert.equal(validateGlb(makeGlb('static')).animations, 0);
   for (const interpolation of ['LINEAR', 'STEP', 'CUBICSPLINE']) {

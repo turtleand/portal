@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-24T14:38:53.432Z",
+  "sourceHash": "07d771330770e866e783c8da77d96e5704d8a8b3fe33797064f76fb319c48891",
+  "checks": [
+    {
+      "name": "Hung HDR",
+      "pass": true,
+      "fallbackMs": 20449,
+      "requests": 2,
+      "errors": []
+    },
+    {
+      "name": "Hung runtime then late success",
+      "pass": true,
+      "fallbackMs": 20456,
+      "requests": 2,
+      "errors": []
+    },
+    {
+      "name": "Hung runtime then late rejection",
+      "pass": true,
+      "fallbackMs": 20455,
+      "requests": 2,
+      "errors": []
+    },
+    {
+      "name": "Selecting Genesis resumes all six stages and holds the finale",
+      "pass": true,
+      "elapsedMs": 13429,
+      "seen": [
+        "v0.0.1",
+        "v0.0.2",
+        "v0.0.3",
+        "v0.0.4",
+        "v0.1.0",
+        "v0.1.1"
+      ],
+      "errors": []
+    }
+  ]
+}

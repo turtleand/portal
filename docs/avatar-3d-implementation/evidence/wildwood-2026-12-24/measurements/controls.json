@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-24T14:34:22.485Z",
+  "browser": "159.0.8154.113",
+  "sourceHashes": "source.json",
+  "checks": [
+    {"name":"A face tap blinks, lifts and tilts the head and moves the tail","pass":true,"area":"face","frames":75,"blink":1,"lift":0.06042449589945509,"roll":0.09625277948983961,"tail":0.2142442994911474},
+    {
+      "name": "Dragging rotates without firing a tap",
+      "pass": true,
+      "start": {"yaw":-46.49999999999999,"pitch":7.799999999999997,"x":0,"y":0.958,"z":0.11,"width":3.98,"height":3.216,"zoom":1},
+      "end": {"yaw":45.39871968989183,"pitch":23.800000000000026,"x":0,"y":0.958,"z":0.11,"width":3.98,"height":3.216,"zoom":1.0000000000000002}
+    },
+    {"name":"Night preserves the inspected angle","pass":true},
+    {"name":"Home restores the full starting pose","pass":true,"home":{"yaw":-46.45406096050026,"pitch":7.799999999999997,"x":0,"y":0.958,"z":0.11,"width":3.98,"height":3.216,"zoom":1}},
+    {"name":"Enter replays a keyboard-accessible character response","pass":true,"area":"shell","frames":75,"blink":1,"lift":0.06067291558373489,"roll":0.12270933957869498,"tail":0.21465874789613232},
+    {"name":"Wheel zoom reverses immediately at both limits","pass":true,"nearest":1.9957145171261745,"back":1.546177233539412,"farthest":0.7680491551459293,"forward":0.8648145391200975},
+    {"name":"Reduced motion cancels an active reaction and stays still on hover or Enter","pass":true,"fixed":1865,"still":{"frames":1865,"paused":true,"quiet":true}},
+    {"name":"Touch activates the shell on a 390px Spanish viewport","pass":true,"area":"shell","frames":75,"blink":1,"lift":0.06061103600830142,"roll":0.12276203660609342,"tail":0.21453137964997082},
+    {"name":"v0.1.1 holds the Brújula detail","pass":true,"paused":true,"index":5,"center":[-0.815,0.801,1.128]},
+    {"name":"v0.0.1 holds the Iris detail","pass":true,"paused":true,"index":0,"center":[-0.43,1.584,1.653]},
+    {"name":"v0.0.2 holds the Núcleo detail","pass":true,"paused":true,"index":1,"center":[-0.84,0.646,-0.055]},
+    {"name":"v0.0.3 holds the Reloj detail","pass":true,"paused":true,"index":2,"center":[-1.005,0.415,1.109]},
+    {"name":"v0.0.4 holds the Enlace detail","pass":true,"paused":true,"index":3,"center":[-0.574,1.516,1.28]},
+    {"name":"v0.1.0 holds the Pistón detail","pass":true,"paused":true,"index":4,"center":[-0.999,0.444,0.961]},
+    {"name":"Returning to the full body resumes Idle and the tour","pass":true},
+    {"name":"Wrong-stage GLB shows the matching 2D drawing and recovers on retry","pass":true},
+    {"name":"Missing joint shows the matching 2D drawing and recovers on retry","pass":true},
+    {"name":"The next model reuses studio shaders and releases every outgoing material","pass":true,"reused":10,"materials":18,"disposed":18,"pending":0},
+    {
+      "name": "Repeated close releases the model and intermediate render targets",
+      "pass": true,
+      "cycles": [{"before":20,"textures":4,"programs":8,"cleared":true},{"before":20,"textures":4,"programs":8,"cleared":true},{"before":20,"textures":4,"programs":8,"cleared":true},{"before":20,"textures":4,"programs":8,"cleared":true},{"before":20,"textures":4,"programs":8,"cleared":true}]
+    }
+  ],
+  "errors": []
+}

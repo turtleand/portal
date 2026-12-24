@@ -1,0 +1,32 @@
+{
+  "baseline": "6a08a26cd4ad8e0b572baae96da30fbd3969a9fb",
+  "version": "v0.1.1",
+  "browser": {"browser":"159.0.8154.113","renderer":"ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Version 26.6 (Build 25G72))","muted":true,"localOnly":true,"node":"v24.21.0"},
+  "profiles": {
+    "desktop": {
+      "readyMs": {"baseline":145.6,"candidate":178.8,"change":33.2,"percent":22.8},
+      "latestCoreResponseMs": {"baseline":44.6,"candidate":43.6,"change":-1,"percent":-2.2},
+      "responseToReadyMs": {"baseline":101.4,"candidate":135.8,"change":34.4,"percent":33.9},
+      "coreGzip": {"baseline":1192594,"candidate":1270047,"change":77453,"percent":6.5},
+      "allGzip": {"baseline":1274958,"candidate":1363704,"change":88746,"percent":7},
+      "model": {"baseline":839007,"candidate":960013,"change":121006,"percent":14.4},
+      "environment": {"baseline":61771,"candidate":24534,"change":-37237,"percent":-60.3},
+      "runtime": {"baseline":291816,"candidate":285500,"change":-6316,"percent":-2.2},
+      "thumbnail": {"baseline":82364,"candidate":93657,"change":11293,"percent":13.7},
+      "other": {"baseline":0,"candidate":0,"change":0,"percent":null}
+    },
+    "mobile": {
+      "readyMs": {"baseline":1370.2,"candidate":1504.2,"change":134,"percent":9.8},
+      "latestCoreResponseMs": {"baseline":1132.5,"candidate":1207.6,"change":75.1,"percent":6.6},
+      "responseToReadyMs": {"baseline":237.7,"candidate":295.6,"change":57.9,"percent":24.4},
+      "coreGzip": {"baseline":1192594,"candidate":1270047,"change":77453,"percent":6.5},
+      "allGzip": {"baseline":1274958,"candidate":1363704,"change":88746,"percent":7},
+      "model": {"baseline":839007,"candidate":960013,"change":121006,"percent":14.4},
+      "environment": {"baseline":61771,"candidate":24534,"change":-37237,"percent":-60.3},
+      "runtime": {"baseline":291816,"candidate":285500,"change":-6316,"percent":-2.2},
+      "thumbnail": {"baseline":82364,"candidate":93657,"change":11293,"percent":13.7},
+      "other": {"baseline":0,"candidate":0,"change":0,"percent":null}
+    }
+  },
+  "sampleCount": 5
+}

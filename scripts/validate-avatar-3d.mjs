@@ -24,6 +24,28 @@ const listFiles = async (directory, prefix = '') => {
   return result.sort();
 };
 
+// These are the pivots and eyelid blends used by the live Wildwood effects.
+// A valid static glTF alone cannot drive the idle clip and tap reactions.
+function validateWildwoodRig(gltf, label) {
+  const idle = gltf.animations?.find(clip => clip.name === 'Idle');
+  assert(idle, `${label}: missing Wildwood Idle clip`);
+  const root = gltf.nodes.find(node => node.extras?.avatarId);
+  for (const [joint, path] of [
+    ['HeadRig', 'translation'], ['HeadRig', 'rotation'], ['ShellRig', 'translation'],
+    ['TailRig', 'rotation'], ['EyeRig_L', 'weights'], ['EyeRig_R', 'weights'],
+  ]) {
+    const index = gltf.nodes.findIndex(node => node.name === joint);
+    assert(index !== -1 && idle.channels.some(({target}) => target.node === index && target.path === path),
+      `${label}: missing Wildwood channel ${joint}.${path}`);
+    if (path === 'weights') {
+      const mesh = gltf.meshes[gltf.nodes[index].mesh];
+      assert.deepEqual(mesh.extras?.targetNames, ['Half', 'Closed'], `${label}: invalid eyelid targets on ${joint}`);
+    } else {
+      assert(root.children?.includes(index), `${label}: ${joint} must belong to the avatar identity`);
+    }
+  }
+}
+
 /** Structural checks only. This does not establish art quality or full glTF conformance. */
 export function validateGlb(bytes, label = 'GLB', expectedIdentity) {
   assert(bytes.length >= 28, `${label}: truncated GLB`);
@@ -186,6 +208,7 @@ export function validateGlb(bytes, label = 'GLB', expectedIdentity) {
       assert.equal(output.count, outputCount, `${label}: ${description} output count must match time keys and interpolation`);
     });
   }
+  if (expectedIdentity?.direction === 'Wildwood') validateWildwoodRig(gltf, label);
   reference(gltf.scene ?? 0, gltf.scenes, 'default scene');
   assert(gltf.scenes[gltf.scene ?? 0].nodes?.length, `${label}: default scene is empty`);
   for (const node of gltf.scenes[gltf.scene ?? 0].nodes) reference(node, gltf.nodes, 'scene node');

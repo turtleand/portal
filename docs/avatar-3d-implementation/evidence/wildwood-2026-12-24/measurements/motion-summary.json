@@ -1,0 +1,68 @@
+[
+  {
+    "profile": {"name":"desktop","width":1440,"height":1000,"dpr":1},
+    "run": 1,
+    "elapsedMs": 13849.5,
+    "intervalMs": {"samples":831,"median":16.7,"p95":16.8,"p99":16.8,"max":16.8},
+    "cpuDrawSubmissionMs": {"samples":793,"median":0.6,"p95":0.9,"p99":1.2,"max":14.7},
+    "gpuBatchMs": {"samples":793,"median":1.106,"p95":2.045,"p99":2.25,"max":3.071},
+    "above20": 0,
+    "above50": 0,
+    "heapIncrement": 6393016
+  },
+  {
+    "profile": {"name":"desktop","width":1440,"height":1000,"dpr":1},
+    "run": 2,
+    "elapsedMs": 13849.5,
+    "intervalMs": {"samples":831,"median":16.7,"p95":16.8,"p99":16.8,"max":16.8},
+    "cpuDrawSubmissionMs": {"samples":793,"median":0.5,"p95":0.8,"p99":1.1,"max":14.5},
+    "gpuBatchMs": {"samples":793,"median":1.129,"p95":1.235,"p99":1.309,"max":1.574},
+    "above20": 0,
+    "above50": 0,
+    "heapIncrement": 6342220
+  },
+  {
+    "profile": {"name":"desktop","width":1440,"height":1000,"dpr":1},
+    "run": 3,
+    "elapsedMs": 13849.4,
+    "intervalMs": {"samples":831,"median":16.7,"p95":16.8,"p99":16.8,"max":16.8},
+    "cpuDrawSubmissionMs": {"samples":792,"median":0.5,"p95":0.8,"p99":0.9,"max":14.4},
+    "gpuBatchMs": {"samples":792,"median":1.128,"p95":1.232,"p99":1.301,"max":1.911},
+    "above20": 0,
+    "above50": 0,
+    "heapIncrement": 6391976
+  },
+  {
+    "profile": {"name":"narrow-lab","width":390,"height":844,"dpr":2,"cpuSlowdown":4},
+    "run": 1,
+    "elapsedMs": 13882.7,
+    "intervalMs": {"samples":827,"median":16.7,"p95":16.7,"p99":16.8,"max":66.7},
+    "cpuDrawSubmissionMs": {"samples":798,"median":1.1,"p95":1.7,"p99":2,"max":20.3},
+    "gpuBatchMs": {"samples":798,"median":1.023,"p95":1.227,"p99":1.295,"max":1.871},
+    "above20": 4,
+    "above50": 1,
+    "heapIncrement": 6403468
+  },
+  {
+    "profile": {"name":"narrow-lab","width":390,"height":844,"dpr":2,"cpuSlowdown":4},
+    "run": 2,
+    "elapsedMs": 13866.2,
+    "intervalMs": {"samples":829,"median":16.7,"p95":16.8,"p99":16.8,"max":33.3},
+    "cpuDrawSubmissionMs": {"samples":797,"median":0.5,"p95":1,"p99":1.4,"max":16.9},
+    "gpuBatchMs": {"samples":797,"median":0.859,"p95":0.964,"p99":1.038,"max":1.373},
+    "above20": 3,
+    "above50": 0,
+    "heapIncrement": 6416592
+  },
+  {
+    "profile": {"name":"narrow-lab","width":390,"height":844,"dpr":2,"cpuSlowdown":4},
+    "run": 3,
+    "elapsedMs": 13916.1,
+    "intervalMs": {"samples":819,"median":16.7,"p95":16.8,"p99":16.8,"max":249.9},
+    "cpuDrawSubmissionMs": {"samples":791,"median":0.6,"p95":1.3,"p99":1.9,"max":15.1},
+    "gpuBatchMs": {"samples":791,"median":0.877,"p95":1.043,"p99":6.558,"max":6.899},
+    "above20": 3,
+    "above50": 1,
+    "heapIncrement": 6412040
+  }
+]

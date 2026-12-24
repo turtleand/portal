@@ -1,0 +1,16 @@
+{
+  "engine": "firefox",
+  "version": "153.0",
+  "muted": true,
+  "network": [],
+  "errors": [],
+  "mode": "WebGL 2",
+  "context": [
+    "WebGL 2.0",
+    0
+  ],
+  "stages": 6,
+  "narrowSpanish": true,
+  "dialog": true,
+  "glError": 0
+}

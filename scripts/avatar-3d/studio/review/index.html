@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#091416">
+<title>Turtleand · 3D character review</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@ICON@@">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img alt="" src="data:image/svg+xml;base64,@@ICON@@"><strong>Turtleand</strong><span data-t="review"></span></div>
+    <div class="actions">
+      <button id="language" class="plain"></button>
+      <button id="picks" class="primary"><i data-icon="star"></i><span data-t="picks"></span><b></b></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div class="heading-copy" aria-live="polite" aria-atomic="true">
+      <span id="version"></span>
+      <h1></h1>
+    </div>
+    <div class="segmented" id="tabs" role="group" data-label="compare">
+      <button data-tab="all"><i data-icon="grid"></i><span data-t="all"></span></button>
+      <button data-tab="A">A</button>
+      <button data-tab="B">B</button>
+      <button data-tab="C">C</button>
+      <button data-tab="2D">2D</button>
+    </div>
+  </div>
+
+  <section class="stage" data-label="compare" aria-busy="true">
+    <canvas aria-hidden="true" id="viewport"></canvas>
+    <div id="reference">
+      <div class="set-title"><b>2D</b><h2 data-t="original"></h2></div>
+      <img alt="" id="original">
+    </div>
+    <div id="panels"></div>
+    <div class="waiting" role="status" data-t="loading"></div>
+    <button class="return" data-label="back" data-icon="back"></button>
+  </section>
+  <div id="fallback" role="status" hidden data-t="fallback"></div>
+
+  <div class="toolbar">
+    <div role="group" class="buttons" data-label="camera">
+      <button data-angle="body"><i data-icon="cube"></i><span data-t="body"></span></button>
+      <button data-angle="face"><i data-icon="focus"></i><span data-t="face"></span></button>
+      <button data-angle="shell"><i data-icon="shell"></i><span data-t="shell"></span></button>
+      <button data-angle="detail"><i data-icon="detail"></i><span></span></button>
+    </div>
+    <p class="instruction"><i data-icon="drag"></i><span data-t="hint"></span></p>
+    <div role="group" class="buttons tools" data-label="controls">
+      <button id="out" data-label="less" data-icon="minus"></button>
+      <button id="in" data-label="more" data-icon="plus"></button>
+      <div class="rule"></div>
+      <button id="reset" data-label="reset" data-icon="reset"></button>
+      <button id="lights"></button>
+      <button id="spin" data-label="spin" data-icon="spin"></button>
+      <button id="motion"></button>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="trackhead">
+      <h3 data-t="stages"></h3>
+      <span id="count"></span>
+    </div>
+    <nav id="timeline" data-label="stages"></nav>
+  </div>
+</main>
+
+<dialog aria-labelledby="choices-title">
+  <div class="dialog-head">
+    <h2 id="choices-title" data-t="picks"></h2>
+    <button id="close" data-label="close" data-icon="close"></button>
+  </div>
+  <p data-t="local"></p>
+  <div id="choices"></div>
+  <div id="copy-message" aria-live="polite"></div>
+  <button id="copy" class="primary"><i data-icon="copy"></i><span data-t="copy"></span></button>
+  <textarea id="selection" readonly hidden data-label="selection"></textarea>
+</dialog>
+<template id="card-template">
+  <article>
+    <img class="poster" alt="">
+    <div tabindex="0" class="viewport-control" role="group"></div>
+    <div class="set-head">
+      <div class="set-title"><b></b><h2></h2></div>
+      <button class="expand" data-icon="expand"></button>
+    </div>
+    <div class="set-footer">
+      <p></p>
+      <div class="set-actions">
+        <a download href="#"><i data-icon="download"></i>GLB</a>
+        <button class="pick"><i data-icon="star"></i><span></span></button>
+      </div>
+    </div>
+  </article>
+</template>
+<template id="stage-template">
+  <button>
+    <img alt="">
+    <span><small></small><span class="nav-name"></span></span>
+    <em hidden></em>
+  </button>
+</template>
+<template id="choice-template">
+  <div class="row">
+    <button><img alt=""><span></span></button>
+  </div>
+</template>
+<template id="icon-template">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path></path></svg>
+</template>
+<script type="application/json" id="assets">@@ART@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

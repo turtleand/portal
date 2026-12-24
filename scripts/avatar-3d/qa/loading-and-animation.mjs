@@ -1,11 +1,6 @@
-import {base, label, playwright, writeReport, sourceHashes, check, S, manifest, openGallery, ready, version, threeDResource} from './shared.mjs';
+import {base, label, launch, writeReport, sourceHashes, check, S, manifest, openGallery, ready, version, threeDResource} from './shared.mjs';
 
-const api = await playwright();
-const browser = await api.chromium.launch({
-  headless: true,
-  ...(process.env.PORTAL_QA_CHROMIUM ? {executablePath: process.env.PORTAL_QA_CHROMIUM} : {}),
-  args: ['--no-sandbox', ...(process.env.PORTAL_QA_SOFTWARE_GL === '1' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [])],
-});
+const browser = await launch('chromium');
 const report = {
   at: new Date().toISOString(), base, label, browser: browser.version(),
   rendering: process.env.PORTAL_QA_SOFTWARE_GL === '1' ? 'SwiftShader software WebGL' : 'Default browser WebGL',

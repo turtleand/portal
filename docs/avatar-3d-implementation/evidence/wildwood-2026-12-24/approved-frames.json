@@ -1,0 +1,158 @@
+{
+  "at": "2026-12-24T04:03:22.883Z",
+  "reference": "f7ebb0c7cb000cfdef6b701ff1a0a6b5960b37c5191c45e276a41f4ea2320f44",
+  "browser": "159.0.8154.113",
+  "measured": "Decoded RGB, two live WebGL canvases, 600 × 530 CSS px, DPR 2, reduced motion, first frame of Idle. UI excluded. No resampling or image alignment after capture.",
+  "frames": [
+    {
+      "id": "genesis-shell",
+      "view": "body",
+      "digest": "e03959ad9695505f555f97249240c4e50fbd55521d780aa5bffd24e0da6c9c7d"
+    },
+    {
+      "id": "genesis-shell",
+      "view": "face",
+      "digest": "72a089421a82193a76932ba9048061a89bda8a23a5faf0e7addfffca605fc4ac"
+    },
+    {
+      "id": "genesis-shell",
+      "view": "shell",
+      "digest": "53c93dfc33b9781048675e8594c391b5381e972312de1798a4858cd29492ed04"
+    },
+    {
+      "id": "genesis-shell",
+      "view": "detail",
+      "digest": "299850306092209688cedfa23b47af3e1530f5643505f35c32393e0dd48bb6d0"
+    },
+    {
+      "id": "genesis-shell",
+      "view": "night",
+      "digest": "924e9fd0a66a0453c3717f41cc64f592918894beb35e9cd67d80c4baffb3d4d6"
+    },
+    {
+      "id": "quantum-shell",
+      "view": "body",
+      "digest": "707a34d2083f64239e45c49bdbd4b45521d09824ac9d1007ed87a69246066f51"
+    },
+    {
+      "id": "quantum-shell",
+      "view": "face",
+      "digest": "5af4133a0330f920616c73a356ab015e89b45889329a39ed70f7594b7d8d7401"
+    },
+    {
+      "id": "quantum-shell",
+      "view": "shell",
+      "digest": "ec5b5d638ef247102b3866d50d380bd4f3ec1d42e7d048a3918ad304f9f58048"
+    },
+    {
+      "id": "quantum-shell",
+      "view": "detail",
+      "digest": "7355d4d28ad908b71ff6228d6168cf1939ca088d4a78f3774c67e6520cc7c360"
+    },
+    {
+      "id": "quantum-shell",
+      "view": "night",
+      "digest": "c73c0a855eae5ae9f67478444fb9322fb84b35e203af9a7b1af171fce33b5968"
+    },
+    {
+      "id": "tech-nomad",
+      "view": "body",
+      "digest": "2219dde6b510a180540da10d7bdf0b3c2ffefe20e0eb7a93a7400d952978a3f7"
+    },
+    {
+      "id": "tech-nomad",
+      "view": "face",
+      "digest": "2e4e47904629294f5a58f50073742e71e37e66d57d4a73b30f04bbb4c9a5872a"
+    },
+    {
+      "id": "tech-nomad",
+      "view": "shell",
+      "digest": "d1160aaedf21531240ad05f32325724274183299431f8cd3a6ad0436dd582eea"
+    },
+    {
+      "id": "tech-nomad",
+      "view": "detail",
+      "digest": "020ebdc1dda4cf58550ba0d679e43930e37e3f37feebfa3ac600198118776f46"
+    },
+    {
+      "id": "tech-nomad",
+      "view": "night",
+      "digest": "b9e023c9d388a75a5ce854007770ceef01ca9f04fc3632bcbb37fc8117750948"
+    },
+    {
+      "id": "network-visitor",
+      "view": "body",
+      "digest": "c71c3d6d182428cc14b4530b758b8fbdb5fa10104544daa2b48e80c99e824085"
+    },
+    {
+      "id": "network-visitor",
+      "view": "face",
+      "digest": "93e2261c0c0093d4de4d602ae6bd32c88f8a4f5ae6bde939578957fb083c1986"
+    },
+    {
+      "id": "network-visitor",
+      "view": "shell",
+      "digest": "1af3328d729fc2aa6ca52c171fb15e4bdf5bd550d563313d60e594a27b467887"
+    },
+    {
+      "id": "network-visitor",
+      "view": "detail",
+      "digest": "656ab611491d620b6747f965896e59939f71361c83ee13fec8cee3e3fad0640a"
+    },
+    {
+      "id": "network-visitor",
+      "view": "night",
+      "digest": "1df1dc24c483d83489fd23c9e742ed2f4d86d29e52af4bd14189ac40c423b8c4"
+    },
+    {
+      "id": "hydraulic-brace",
+      "view": "body",
+      "digest": "c978189b38ffdf21b4392375dfc65319a0c2b37e0464de52f4025351f9ebf3da"
+    },
+    {
+      "id": "hydraulic-brace",
+      "view": "face",
+      "digest": "849026bf6368b0b99e65390bd30b75cb20dfa12b1cdddc848905113b0b9f336e"
+    },
+    {
+      "id": "hydraulic-brace",
+      "view": "shell",
+      "digest": "a6b371017fa6ec6451c8600a7c671fb161815c8bf8f08d738591c442f40990de"
+    },
+    {
+      "id": "hydraulic-brace",
+      "view": "detail",
+      "digest": "16182f891eed922ddc1d6d39c14c226db110a109ee996df74a68004368751551"
+    },
+    {
+      "id": "hydraulic-brace",
+      "view": "night",
+      "digest": "a2d008067a0d3c02bd8f4d75db1b549c56afd4810d3882cc23a2ab7de94eb5ae"
+    },
+    {
+      "id": "frontier-cartographer",
+      "view": "body",
+      "digest": "93ee75a906a5e8c9a953e5ede548a30a489b597a4e953dd32a00dba63e7e78c1"
+    },
+    {
+      "id": "frontier-cartographer",
+      "view": "face",
+      "digest": "73629af6ec0ede6361f7e4f7270107e2850513870b99792aea73e609d06eee83"
+    },
+    {
+      "id": "frontier-cartographer",
+      "view": "shell",
+      "digest": "635f074b8ec650cecb1e4263ea27e639309ded0e7583b4d06034876203eb2348"
+    },
+    {
+      "id": "frontier-cartographer",
+      "view": "detail",
+      "digest": "da983b065b3307d8f8713aa715dbe0e4b10403153a6932eac95e182be2a521d3"
+    },
+    {
+      "id": "frontier-cartographer",
+      "view": "night",
+      "digest": "4bfce406a7c839e5c233a7bf29969fad23655fa51e6500b49f9f80ea9bc90b78"
+    }
+  ]
+}

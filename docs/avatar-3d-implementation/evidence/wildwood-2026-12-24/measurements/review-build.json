@@ -1,0 +1,60 @@
+{
+  "base": "2836b66e1dee04f2f1c56a9ce93002e1e5d61a13",
+  "browser": "159.0.8154.113",
+  "packages": {
+    "astro": "7.4.13",
+    "@astrojs/netlify": "8.2.14",
+    "sharp-avatar": "npm:sharp@0.34.5"
+  },
+  "sourceDeltaFromOriginalMeasurements": {
+    "package.json": "e6c17206b4ff7a70dfbb04e686dec6fb03367dc0b221345586f7118e9c79d16e",
+    "package-lock.json": "ef849a799cae8b565227c9e5617087e7000e2d7dfeb0638b2a7714cd6eda2d3c",
+    "scripts/avatar-3d/studio/pigment.cjs": "53c37ea23464d9389a5415d3a1fed316cceec550519f8f8d462ad22949142ac7",
+    "scripts/avatar-3d/studio/render.mjs": "6fa6d11f9fa1240109de30749c73f36d3335e15fa932fbf3ab359122bf3d9ff0",
+    "scripts/avatar-3d/studio/thumbnails.mjs": "74f43935b8656f6da8c11296561031e2f9ce4b39973d7cf465afd1caee2f7e58"
+  },
+  "checks": [
+    "A face tap blinks, lifts and tilts the head and moves the tail",
+    "Dragging rotates without firing a tap",
+    "Night preserves the inspected angle",
+    "Home restores the full starting pose",
+    "Enter replays a keyboard-accessible character response",
+    "Wheel zoom reverses immediately at both limits",
+    "Reduced motion cancels an active reaction and stays still on hover or Enter",
+    "Touch activates the shell on a 390px Spanish viewport",
+    "v0.1.1 holds the Brújula detail",
+    "v0.0.1 holds the Iris detail",
+    "v0.0.2 holds the Núcleo detail",
+    "v0.0.3 holds the Reloj detail",
+    "v0.0.4 holds the Enlace detail",
+    "v0.1.0 holds the Pistón detail",
+    "Returning to the full body resumes Idle and the tour",
+    "Wrong-stage GLB shows the matching 2D drawing and recovers on retry",
+    "Missing joint shows the matching 2D drawing and recovers on retry",
+    "The next model reuses studio shaders and releases every outgoing material",
+    "Repeated close releases the model and intermediate render targets"
+  ],
+  "images": [
+    {
+      "layout": "approval",
+      "frames": 30,
+      "differingPixels": 0,
+      "reference": "6099aebbbfad3e85b3c6c0e8b18bd62da3491f7523bc438cf4023f4d2ddb5e4b",
+      "comparedToArchivedDigests": true
+    },
+    {
+      "layout": "desktop",
+      "frames": 30,
+      "differingPixels": 0,
+      "reference": "6099aebbbfad3e85b3c6c0e8b18bd62da3491f7523bc438cf4023f4d2ddb5e4b",
+      "comparedToArchivedDigests": false
+    },
+    {
+      "layout": "mobile",
+      "frames": 30,
+      "differingPixels": 0,
+      "reference": "6099aebbbfad3e85b3c6c0e8b18bd62da3491f7523bc438cf4023f4d2ddb5e4b",
+      "comparedToArchivedDigests": false
+    }
+  ]
+}

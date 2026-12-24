@@ -1,0 +1,67 @@
+{
+  "browser": "159.0.8154.113",
+  "network": [],
+  "errors": [],
+  "cases": [
+    {
+      "lang": "en",
+      "i": 0,
+      "title": "The Genesis Shell"
+    },
+    {
+      "lang": "en",
+      "i": 1,
+      "title": "The Quantum Shell"
+    },
+    {
+      "lang": "en",
+      "i": 2,
+      "title": "The Tech Nomad"
+    },
+    {
+      "lang": "en",
+      "i": 3,
+      "title": "The Network Visitor"
+    },
+    {
+      "lang": "en",
+      "i": 4,
+      "title": "The Hydraulic Brace"
+    },
+    {
+      "lang": "en",
+      "i": 5,
+      "title": "The Frontier Cartographer"
+    },
+    {
+      "lang": "es",
+      "i": 0,
+      "title": "Caparazón Génesis"
+    },
+    {
+      "lang": "es",
+      "i": 1,
+      "title": "Caparazón Cuántico"
+    },
+    {
+      "lang": "es",
+      "i": 2,
+      "title": "El Nómada Tecno"
+    },
+    {
+      "lang": "es",
+      "i": 3,
+      "title": "El Visitante de la Red"
+    },
+    {
+      "lang": "es",
+      "i": 4,
+      "title": "El Exoesqueleto Hidráulico"
+    },
+    {
+      "lang": "es",
+      "i": 5,
+      "title": "El Cartógrafo de la Frontera"
+    }
+  ]
+}

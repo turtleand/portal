@@ -1,0 +1,59 @@
+{
+  "reference": "f7ebb0c7cb000cfdef6b701ff1a0a6b5960b37c5191c45e276a41f4ea2320f44",
+  "files": {
+    "warm.hdr": {
+      "production": "1329335f882aec71228f314228812c918a126a9da2b30f877d108e823dce339f",
+      "reference": "1329335f882aec71228f314228812c918a126a9da2b30f877d108e823dce339f"
+    },
+    "turtleand-0.0.1.glb": {
+      "production": "3d527719ab3b6af6ab760ed2618ee7c0ce026f23c78405938ad342dd752a2229",
+      "reference": "3d527719ab3b6af6ab760ed2618ee7c0ce026f23c78405938ad342dd752a2229"
+    },
+    "turtleand-0.0.2.glb": {
+      "production": "4ac33e0f81576c64254a4f1ebead7bdd5d9bc14ca1044311a0eb9b7d92b9a77f",
+      "reference": "4ac33e0f81576c64254a4f1ebead7bdd5d9bc14ca1044311a0eb9b7d92b9a77f"
+    },
+    "turtleand-0.0.3.glb": {
+      "production": "7669a6f5f5050ccffb1845bce7a448288cd4956a95194e05e42b4bb443589aa8",
+      "reference": "7669a6f5f5050ccffb1845bce7a448288cd4956a95194e05e42b4bb443589aa8"
+    },
+    "turtleand-0.0.4.glb": {
+      "production": "2d963449ef310471056c42409cd31c743db4817aa5b06245fe68447bdb1cd2fc",
+      "reference": "2d963449ef310471056c42409cd31c743db4817aa5b06245fe68447bdb1cd2fc"
+    },
+    "turtleand-0.1.0.glb": {
+      "production": "2fdd5b5db1e61a9cd6a480ad70f7168f7f7049f99020959625e547dd2e1c52c3",
+      "reference": "2fdd5b5db1e61a9cd6a480ad70f7168f7f7049f99020959625e547dd2e1c52c3"
+    },
+    "turtleand-0.1.1.glb": {
+      "production": "106014f3973cb35c7759f75b31f44ca9b2cf410be85ee7a9a41ce07f8d474fc2",
+      "reference": "106014f3973cb35c7759f75b31f44ca9b2cf410be85ee7a9a41ce07f8d474fc2"
+    }
+  },
+  "posters": {
+    "turtleand-0.0.1.webp": {
+      "reference": "fb0b42251ca6773b39f21ab84048aa76fc79e5bba7b9058bfd3248b0f538a1e1",
+      "regenerated": "fb0b42251ca6773b39f21ab84048aa76fc79e5bba7b9058bfd3248b0f538a1e1"
+    },
+    "turtleand-0.0.2.webp": {
+      "reference": "0d8909153cfe1868efb77bb37940dbfb2256e0fe969f6edfa2c45941c23fc42a",
+      "regenerated": "0d8909153cfe1868efb77bb37940dbfb2256e0fe969f6edfa2c45941c23fc42a"
+    },
+    "turtleand-0.0.3.webp": {
+      "reference": "3a792ae77c022e900ad192cdc88cb1408a545f07770d076ba50ef9d472fb360e",
+      "regenerated": "3a792ae77c022e900ad192cdc88cb1408a545f07770d076ba50ef9d472fb360e"
+    },
+    "turtleand-0.0.4.webp": {
+      "reference": "46b6093e3f59203f2e3d0eb466a2c14d6d809283b4a3894888f8ce8a5ff1a8da",
+      "regenerated": "46b6093e3f59203f2e3d0eb466a2c14d6d809283b4a3894888f8ce8a5ff1a8da"
+    },
+    "turtleand-0.1.0.webp": {
+      "reference": "e8ba621d7ffd447e69228752a6f2149645c9775d4de08ffefa8e34bad927a229",
+      "regenerated": "e8ba621d7ffd447e69228752a6f2149645c9775d4de08ffefa8e34bad927a229"
+    },
+    "turtleand-0.1.1.webp": {
+      "reference": "509f614d7990ae22ac7d9ce3dce9874466b7fb3a63db2b7935be4cd6d71551bf",
+      "regenerated": "509f614d7990ae22ac7d9ce3dce9874466b7fb3a63db2b7935be4cd6d71551bf"
+    }
+  }
+}

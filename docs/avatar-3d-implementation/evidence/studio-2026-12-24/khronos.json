@@ -1,0 +1,23 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "results": [
+    {"version":"v0.0.1","set":"A","sha256":"51a71af68ac8e1aad9a9026a02ce799c3a14bf9181ab18f6273de6106ea1558b","numErrors":0,"numWarnings":0,"numInfos":8,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":8}},
+    {"version":"v0.0.2","set":"A","sha256":"41a096d794b06c04f86a75fb35cc6524f7a9ce83409b0e301c94cf2a38132e7c","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.3","set":"A","sha256":"80697f6523026d081cacd821ac6708f2ebbb3573bacc248b959642b9f8f0a4d8","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.4","set":"A","sha256":"6d3c2a0c5a072b8c8d251d12da89e4a0f6a0e3276fb07e6bf6988611edb71de5","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.1.0","set":"A","sha256":"aa8ea4589d0fab941d6b0b0b3500b7f22ebc770a13f303170d7f6d4f0d0c68a7","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.1.1","set":"A","sha256":"ec618d03d9f00d93b403ba0797aade25e578e02591d6133169c575feb6f2b0e4","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.1","set":"B","sha256":"3d527719ab3b6af6ab760ed2618ee7c0ce026f23c78405938ad342dd752a2229","numErrors":0,"numWarnings":0,"numInfos":8,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":8}},
+    {"version":"v0.0.2","set":"B","sha256":"4ac33e0f81576c64254a4f1ebead7bdd5d9bc14ca1044311a0eb9b7d92b9a77f","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.3","set":"B","sha256":"7669a6f5f5050ccffb1845bce7a448288cd4956a95194e05e42b4bb443589aa8","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.4","set":"B","sha256":"2d963449ef310471056c42409cd31c743db4817aa5b06245fe68447bdb1cd2fc","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.1.0","set":"B","sha256":"2fdd5b5db1e61a9cd6a480ad70f7168f7f7049f99020959625e547dd2e1c52c3","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.1.1","set":"B","sha256":"106014f3973cb35c7759f75b31f44ca9b2cf410be85ee7a9a41ce07f8d474fc2","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.1","set":"C","sha256":"917eb0568ec7b9c8ae1d31d319b9d6c971d0ad32af2e9287dd47627ad02388eb","numErrors":0,"numWarnings":0,"numInfos":8,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":8}},
+    {"version":"v0.0.2","set":"C","sha256":"40e4612f9b6e440321e1f92df7cfbf01174b8550bb6e36661095064ca80b434a","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.3","set":"C","sha256":"f28991094f1610135ca692ffccb0659fc881a08a9e6f0e95c79c37a64d048c7f","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.0.4","set":"C","sha256":"4c9b39506d88d954ad01607221abe4276ed7fbebadb2a1c01c3ba0b405350038","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.1.0","set":"C","sha256":"dd1fe2e20a3ae2ae22f89d8195a6a96446e2d66eeff813dda3648213aa393f61","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}},
+    {"version":"v0.1.1","set":"C","sha256":"8fb569ad74291f415344be8f1a3bb42e726cc5ed7b11d6e7df1523c4002d8c9b","numErrors":0,"numWarnings":0,"numInfos":9,"numHints":0,"codes":{"IMAGE_NPOT_DIMENSIONS":9}}
+  ]
+}
