@@ -12,6 +12,11 @@
     "validate:avatar-evolution": "node scripts/validate-avatar-evolution.mjs",
     "astro": "astro",
     "generate:avatar-3d": "node scripts/avatar-3d/build-models.cjs && node scripts/avatar-3d/build-environments.cjs",
+    "generate:avatar-3d-thumbnails": "node scripts/avatar-3d/studio/thumbnails.mjs",
+    "generate:avatar-3d-review": "node scripts/avatar-3d/studio/light.cjs && node scripts/avatar-3d/studio/export.cjs && node scripts/avatar-3d/studio/package.cjs && node scripts/avatar-3d/studio/validate.mjs --review",
+    "render:avatar-3d-review": "node scripts/avatar-3d/studio/render.mjs && node scripts/avatar-3d/studio/validate.mjs --review --renders",
+    "film:avatar-3d-review": "node scripts/avatar-3d/studio/film.mjs",
+    "test:avatar-3d-review": "node scripts/avatar-3d/studio/test-review.mjs",
     "validate:avatar-3d": "node scripts/validate-avatar-3d.mjs",
     "test:avatar-3d-assets": "node --test scripts/validate-avatar-3d.test.mjs",
     "prebuild": "npm run validate:avatar-3d"
@@ -19,14 +24,17 @@
   "dependencies": {
     "@astrojs/netlify": "^8.2.14",
     "@google/model-viewer": "4.3.1",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "three": "0.183.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "autoprefixer": "^10.7.0",
+    "esbuild": "^0.28.1",
     "postcss": "^8.5.33",
-    "tailwindcss": "^4.3.3",
-    "three": "0.183.2"
+    "sharp": "0.35.5",
+    "sharp-avatar": "npm:sharp@0.34.5",
+    "tailwindcss": "^4.3.3"
   },
   "overrides": {
     "esbuild": "^0.28.1",

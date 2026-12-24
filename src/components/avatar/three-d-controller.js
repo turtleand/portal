@@ -1,6 +1,7 @@
-import viewerRuntimeUrl from '@google/model-viewer/dist/model-viewer.min.js?url';
+// Vite emits a single standalone asset with no modulepreload. Import the
+// resulting URL on the main thread, only after the user selects 3D.
+import viewerRuntimeUrl from './wildwood-model-viewer.js?worker&url';
 
-const OPENING_ANGLE = '-43deg 81deg';
 const DWELL_MS = 2600;
 const FADE_MS = 225;
 const INSPECTION_IDLE_MS = 900;
@@ -18,7 +19,9 @@ function loadViewerRuntime() {
   let timeout;
   // Native imports cannot be aborted. A fresh retry may register the component
   // before an older request finishes, so a late duplicate registration is settled.
-  const imported = import(/* @vite-ignore */ `${viewerRuntimeUrl}${runtimeAttempt ? `?retry=${runtimeAttempt}` : ''}`)
+  const url = new URL(viewerRuntimeUrl, document.baseURI);
+  if (runtimeAttempt) url.searchParams.set('retry', String(runtimeAttempt));
+  const imported = import(/* @vite-ignore */ url.href)
     .catch(error => {
       if (!customElements.get('model-viewer')) throw error;
     });
@@ -96,9 +99,13 @@ export class AvatarThreeDController {
     this.root = owner.root;
     this.host = this.root.querySelector('[data-evolution-model-host]');
     this.tools = this.root.querySelector('[data-evolution-3d-tools]');
+    this.hint = this.root.querySelector('[data-evolution-3d-help]');
+    this.viewButtons = this.root.querySelectorAll('[data-evolution-view]');
     this.status = this.root.querySelector('[data-evolution-3d-status]');
     this.retryButton = this.root.querySelector('[data-evolution-3d-action="retry"]');
     this.mode = '2d';
+    this.view = 'body';
+    this.night = false;
     this.viewer = null;
     this.viewerIndex = null;
     this.idleViewer = null;
@@ -110,12 +117,25 @@ export class AvatarThreeDController {
     this.visible = false;
     this.inspectionPointers = new Set();
     this.resumeTimer = 0;
+    this.reactionHold = 0;
     this.attempts = new Map();
     this.message = '';
     this.root.querySelectorAll('[data-evolution-mode]').forEach(button => {
       button.addEventListener('click', () => this.setMode(button.dataset.evolutionMode));
     });
     this.retryButton?.addEventListener('click', () => { void this.load(this.owner.index); });
+    this.viewButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        if (!this.ready || this.viewerIndex === null || !this.active) return;
+        const view = button.dataset.evolutionView;
+        if (view !== 'night') return this.showView(view);
+        this.deferTour();
+        this.night = !this.night;
+        this.viewer.studio.night = this.night;
+        this.viewer.studio.request();
+        this.update();
+      });
+    });
     window.addEventListener('pointerup', event => this.releaseInspectionPointer(event), true);
     window.addEventListener('pointercancel', event => this.releaseInspectionPointer(event), true);
     window.addEventListener('blur', () => {
@@ -132,9 +152,6 @@ export class AvatarThreeDController {
       }
       this.update();
     }, {threshold: .05}).observe(owner.canvas);
-    new ResizeObserver(() => {
-      if (this.viewer) this.viewer.minCameraOrbit = this.viewFraming().minimum;
-    }).observe(owner.canvas);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.active) this.dispose();
       else if (this.active && !this.viewer) {
@@ -153,6 +170,9 @@ export class AvatarThreeDController {
         this.scheduleDwell();
       }
       this.viewer?.setAttribute('interpolation-decay', owner.reducedMotionQuery.matches ? '0' : '65');
+      if (this.viewer) {
+        this.viewer.studio.setReducedMotion(owner.reducedMotionQuery.matches);
+      }
       this.update();
     });
     this.update();
@@ -164,19 +184,27 @@ export class AvatarThreeDController {
   }
   get inspecting() { return this.inspectionPointers.size > 0 || this.resumeTimer !== 0; }
   get canRunTour() {
-    return this.tourEnabled && this.visible && !document.hidden && !this.inspecting;
+    return this.tourEnabled && this.view === 'body' && this.visible && !document.hidden && !this.inspecting;
   }
   get stage() { return this.owner.stages[this.owner.index]; }
   t(key) { return this.owner.translate(`avatar.threeD.${key}`); }
 
-  viewFraming() {
-    const aspect = this.host.clientWidth / Math.max(1, this.host.clientHeight);
-    // Leave enough horizontal room for the full shell and muzzle as they orbit.
-    const minimum = Math.min(130, Math.max(78, Math.ceil(101 / aspect)));
-    return {
-      minimum: `auto 40deg ${minimum}%`,
-      opening: `${OPENING_ANGLE} ${Math.max(84, minimum + 5)}%`,
-    };
+  showView(view) {
+    if (!this.ready || this.viewerIndex === null) return;
+    this.view = view;
+    if (view !== 'body') {
+      this.pauseDwell();
+      this.cancelPrefetch();
+      this.interruptAdvance();
+      // Always inspect the neutral expression, even when the user
+      // enters a portrait in the middle of the tour's brief blink.
+      this.viewer.pause();
+      this.viewer.currentTime = 0;
+    } else {
+      this.deferTour();
+    }
+    this.viewer.showView(this.viewerIndex, view, this.night);
+    this.update();
   }
 
   setMode(next) {
@@ -194,6 +222,8 @@ export class AvatarThreeDController {
     if (next === '3d') void this.load(this.owner.index);
     else {
       this.dispose();
+      this.view = 'body';
+      this.night = false;
       if (resume2d && !this.owner.reducedMotionQuery.matches) this.owner.startAutoplay();
     }
     this.update();
@@ -233,7 +263,7 @@ export class AvatarThreeDController {
         this.resumeTimer = 0;
         this.scheduleDwell();
         this.updateMotion();
-      }, INSPECTION_IDLE_MS);
+      }, Math.max(INSPECTION_IDLE_MS, this.reactionHold - performance.now()));
     }
     this.interruptAdvance();
     this.updateMotion();
@@ -255,6 +285,7 @@ export class AvatarThreeDController {
   clearInspection() {
     clearTimeout(this.resumeTimer);
     this.resumeTimer = 0;
+    this.reactionHold = 0;
     this.inspectionPointers.clear();
   }
 
@@ -361,8 +392,7 @@ export class AvatarThreeDController {
 
   clearSnapshot() {
     this.snapshotFade?.cancel();
-    this.incomingFade?.cancel();
-    this.snapshotFade = this.incomingFade = null;
+    this.snapshotFade = null;
     if (this.snapshot) {
       URL.revokeObjectURL(this.snapshot.src);
       this.snapshot.remove();
@@ -378,8 +408,8 @@ export class AvatarThreeDController {
     if (!this.viewer?.loaded || this.viewerIndex === null) return;
     let snapshot;
     try {
-      const frame = await this.viewer.toBlob({ mimeType: 'image/png', idealAspect: false });
-      if (!current()) return;
+      const frame = await this.viewer.studio.snapshot();
+      if (!frame || !current()) return;
       snapshot = new Image();
       snapshot.src = URL.createObjectURL(frame);
       await snapshot.decode();
@@ -407,8 +437,9 @@ export class AvatarThreeDController {
       return;
     }
     const timing = {duration: FADE_MS, easing: 'ease-out'};
+    // The studio is opaque. Keep it behind the outgoing frame throughout
+    // the dissolve so the 2D backdrop cannot leak into the middle frames.
     this.viewer.style.removeProperty('opacity');
-    this.incomingFade = this.viewer.animate([{opacity: 0}, {opacity: 1}], timing);
     this.snapshotFade = this.snapshot.animate([{opacity: 1}, {opacity: 0}], timing);
     this.snapshotFade.onfinish = () => this.clearSnapshot();
   }
@@ -425,6 +456,7 @@ export class AvatarThreeDController {
       this.viewer = null;
       this.viewerIndex = null;
       retired.pause();
+      retired.studio.release();
       retired.src = null;
       retired.removeAttribute('src');
       retired.removeAttribute('environment-image');
@@ -439,6 +471,8 @@ export class AvatarThreeDController {
 
   close() {
     this.dispose();
+    this.view = 'body';
+    this.night = false;
     this.mode = '2d';
     this.update();
   }
@@ -446,24 +480,30 @@ export class AvatarThreeDController {
   getViewer(environment) {
     if (this.viewer) return this.viewer;
     const element = this.idleViewer || document.createElement('model-viewer');
+    if (!element.studio) throw new Error('3D renderer unavailable');
     const firstUse = !this.idleViewer;
     this.idleViewer = null;
     this.viewer = element;
-    const framing = this.viewFraming();
+    element.studio.reduced = this.owner.reducedMotionQuery.matches;
     const attributes = {
-      loading: 'eager', reveal: 'auto',
+      loading: 'eager', reveal: 'auto', 'animation-name': 'Idle',
       'camera-controls': '', 'disable-pan': '', 'touch-action': 'pan-y',
-      'interaction-prompt': 'none', 'min-camera-orbit': framing.minimum,
-      'max-camera-orbit': 'auto 100deg 135%', 'field-of-view': '30deg',
-      'shadow-intensity': '1.15', 'shadow-softness': '.82', exposure: '1.05',
+      // At 30 degrees model-viewer measures the minimum from the bounding
+      // sphere and the maximum from the framed distance. These limits give
+      // the same 0.77 to 2× range as the studio camera.
+      'interaction-prompt': 'none', 'min-camera-orbit': 'auto 40deg 88%',
+      'disable-tap': '', 'camera-target': '0m 0m 0m',
+      'max-camera-orbit': 'auto 100deg 124%', 'field-of-view': '30deg',
+      'shadow-intensity': '0', exposure: '1',
       'environment-image': environment,
       'interpolation-decay': this.owner.reducedMotionQuery.matches ? '0' : '65',
     };
     for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
     if (firstUse) {
       element.addEventListener('error', event => {
-        if (event.detail?.type === 'webglcontextlost' && this.active && this.viewer === element) {
-          graphicsVerified = false;
+        const type = event.detail?.type;
+        if ((type === 'webglcontextlost' || type === 'studiofailure') && this.active && this.viewer === element) {
+          if (type === 'webglcontextlost') graphicsVerified = false;
           this.fail(this.pendingIndex ?? this.owner.index);
         }
       });
@@ -473,6 +513,11 @@ export class AvatarThreeDController {
         this.deferTour();
       });
       element.addEventListener('lostpointercapture', event => this.releaseInspectionPointer(event));
+      element.addEventListener('avatar-reaction', event => {
+        // Let the head settle and the light pulse finish on a late tap.
+        this.reactionHold = performance.now() + event.detail.duration - MIN_RESUMED_DWELL_MS;
+        this.deferTour();
+      });
       element.addEventListener('pointermove', event => {
         if (event.buttons === 0) this.releaseInspectionPointer(event);
       });
@@ -489,13 +534,10 @@ export class AvatarThreeDController {
       });
       element.addEventListener('keydown', event => {
         if (this.viewerIndex === null) return;
-        if (event.key.startsWith('Arrow') || event.key === 'Home') this.deferTour();
+        if (event.key.startsWith('Arrow') || ['Enter', 'PageUp', 'PageDown'].includes(event.key)) this.deferTour();
         if (event.key !== 'Home') return;
         event.preventDefault();
-        element.cameraOrbit = this.viewFraming().opening;
-        element.fieldOfView = '30deg';
-        element.resetTurntableRotation();
-        if (this.owner.reducedMotionQuery.matches) element.jumpCameraToGoal();
+        this.showView('body');
       });
     }
     return element;
@@ -531,7 +573,9 @@ export class AvatarThreeDController {
       if (this.ready && !this.snapshot) this.ready = false;
       element.pause();
       element.style.opacity = this.snapshot ? '0' : '';
-      element.cameraOrbit = this.viewFraming().opening;
+      element.studio.reset();
+      element.studio.expected = this.owner.stages[index];
+      element.showView(index, this.view, this.night, true);
       this.modelObjectUrl = URL.createObjectURL(model);
       const modelSource = `${this.modelObjectUrl}#model.glb`;
       this.loadEvents = new AbortController();
@@ -603,11 +647,25 @@ export class AvatarThreeDController {
     else this.root.dataset.modelPending = String(this.pendingIndex);
     this.root.querySelectorAll('[data-evolution-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.evolutionMode === this.mode)));
     this.tools.hidden = this.mode !== '3d';
+    const reduced = this.owner.reducedMotionQuery.matches;
+    const operable = this.ready && this.viewerIndex !== null && this.active;
+    if (this.mode === '3d') {
+      this.hint.textContent = this.t(reduced ? 'help' : 'react');
+      this.hint.hidden = this.view !== 'body';
+      this.viewButtons.forEach(button => {
+        const view = button.dataset.evolutionView;
+        button.disabled = !this.ready;
+        button.setAttribute('aria-disabled', String(!operable));
+        button.setAttribute('aria-pressed', String(view === 'night' ? this.night : view === this.view));
+        button.querySelector('span').textContent = this.t(view === 'detail' ? `detail-${this.stage.id}` : view);
+      });
+    }
     this.owner.canvas?.setAttribute('role', this.mode === '3d' ? 'group' : 'img');
-    this.host.setAttribute('aria-hidden', String(!this.ready));
+    const focused = this.viewer && document.activeElement === this.viewer;
+    this.host.setAttribute('aria-hidden', String(!this.ready && !focused));
     if (this.viewer) {
-      const operable = this.ready && this.viewerIndex !== null && this.active;
-      if (operable) {
+      this.viewer.setAttribute('aria-disabled', String(!operable));
+      if (operable || focused) {
         this.viewer.removeAttribute('aria-hidden');
         this.viewer.removeAttribute('tabindex');
       } else {
@@ -615,8 +673,8 @@ export class AvatarThreeDController {
         this.viewer.setAttribute('tabindex', '-1');
       }
       this.viewer.alt = this.t('viewer').replace('{title}', this.owner.locale === 'es' ? this.stage.titleEs : this.stage.title);
-      if (this.viewer.dataset.locale !== this.owner.locale) {
-        const a11y = {'interaction-prompt': this.t('keyboardHelp')};
+      if (this.viewer.dataset.locale !== this.owner.locale || this.viewer.dataset.reduced !== String(reduced)) {
+        const a11y = {'interaction-prompt': this.t('keyboardHelp') + (reduced ? '' : ` ${this.t('keyReaction')}`)};
         for (const direction of ['front', 'right', 'back', 'left']) {
           for (const elevation of ['', 'upper-', 'lower-']) {
             a11y[elevation + direction] = this.t(elevation === 'upper-' ? 'viewAbove' : elevation === 'lower-' ? 'viewBelow' : 'viewPosition')
@@ -625,6 +683,7 @@ export class AvatarThreeDController {
         }
         this.viewer.a11y = a11y;
         this.viewer.dataset.locale = this.owner.locale;
+        this.viewer.dataset.reduced = String(reduced);
       }
     }
     this.updateMotion();
