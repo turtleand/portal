@@ -1,0 +1,190 @@
+{
+  "at": "2026-12-24T14:35:31.275Z",
+  "base": "",
+  "label": "wildwood",
+  "sourceHashes": "source.json",
+  "scope": "Production-optimized static client in Chrome. Touch is emulated. Measures real-time model commits and snapshot animation, not physical-device performance.",
+  "checks": [
+    {
+      "name": "Opened 2D makes no viewer, GLB, lighting or thumbnail requests",
+      "pass": true,
+      "thumbnailUrls": ["/_astro/turtleand-0.0.1.CCPaFftl.webp","/_astro/turtleand-0.0.2.BrIk_HbD.webp","/_astro/turtleand-0.0.3.DCfbGH8H.webp","/_astro/turtleand-0.0.4.DJh4LUUT.webp","/_astro/turtleand-0.1.0.DOU_gaT6.webp","/_astro/turtleand-0.1.1.jgN0YE3N.webp"],
+      "forbidden": []
+    },
+    {"name":"Opt-in loads Genesis and warms only the immediately upcoming model","pass":true,"earlyModels":["/_astro/turtleand-0.0.1.Bp4Hjrju.glb","/_astro/turtleand-0.0.2.C1VN1drL.glb"]},
+    {"name":"3D has no separate tour transport button","pass":true},
+    {
+      "name": "Tour advances automatically near the 2.6-second dwell",
+      "pass": true,
+      "firstDwell": 2700.5999999046326,
+      "trace": {"commits":[{"id":"genesis-shell","index":0,"at":869.7000002861023},{"id":"quantum-shell","index":1,"at":3570.300000190735}],"durations":[225],"canonicalFlash":false},
+      "second": {
+        "mode": "3d",
+        "ready": "true",
+        "open": true,
+        "version": "v0.0.2 • 2025-04-21",
+        "title": "The Quantum Shell",
+        "description": "Glowing lines hint inner transformation.",
+        "lang": "en",
+        "viewers": 1,
+        "modelSrc": "/_astro/turtleand-0.0.2.C1VN1drL.glb",
+        "loaded": true,
+        "dimensions": {"x":2.5464644306772057,"y":1.9742952004491028,"z":4.08247774463419},
+        "rotating": false,
+        "status": "",
+        "canonical": [],
+        "overflow": false,
+        "panelOverflow": false
+      }
+    },
+    {"name":"Automatic handoff uses a 225 ms snapshot fade without flashing the canonical SVG","pass":true,"trace":{"commits":[{"id":"genesis-shell","index":0,"at":869.7000002861023},{"id":"quantum-shell","index":1,"at":3570.300000190735}],"durations":[225],"canonicalFlash":false}},
+    {
+      "name": "Holding a drag past the automatic deadline freezes the current stage and progress",
+      "pass": true,
+      "before": -0.8115781021773631,
+      "after": -1.210923526419248,
+      "held": {
+        "mode": "3d",
+        "ready": "true",
+        "open": true,
+        "version": "v0.0.2 • 2025-04-21",
+        "title": "The Quantum Shell",
+        "description": "Glowing lines hint inner transformation.",
+        "lang": "en",
+        "viewers": 1,
+        "modelSrc": "/_astro/turtleand-0.0.2.C1VN1drL.glb",
+        "loaded": true,
+        "dimensions": {"x":2.5464644306772057,"y":1.9742952004491028,"z":4.08247774463419},
+        "rotating": false,
+        "status": "",
+        "canonical": [],
+        "overflow": false,
+        "panelOverflow": false
+      },
+      "heldProgress": 0.123
+    },
+    {"name":"Releasing the drag resumes the countdown and advances without another action","pass":true,"resumedAfter":980.7999997138977},
+    {"name":"Successive keyboard adjustments hold the stage and automatically continue after the last key","pass":true,"keyboardProgress":0.116},
+    {"name":"Desktop guided tour has no unhandled page errors","pass":true,"errors":[]},
+    {"name":"Spanish stage caption and upcoming thumbnail are visible in the initial narrow modal","pass":true},
+    {
+      "name": "Delayed selection retains previous title, current thumbnail and 3D presentation",
+      "pass": true,
+      "pending": {
+        "mode": "3d",
+        "ready": "true",
+        "open": true,
+        "version": "v0.0.1 • 2025-03-10",
+        "title": "Caparazón Génesis",
+        "description": "El inicio del viaje con inocencia y asombro.",
+        "lang": "es",
+        "viewers": 1,
+        "modelSrc": "/_astro/turtleand-0.0.1.Bp4Hjrju.glb",
+        "loaded": true,
+        "dimensions": {"x":2.5464644306772057,"y":1.9644501400804415,"z":4.076017014774765},
+        "rotating": false,
+        "status": "",
+        "canonical": [],
+        "overflow": false,
+        "panelOverflow": false
+      },
+      "selection": "step"
+    },
+    {
+      "name": "Latest thumbnail wins a rapid selection and obsolete responses cannot replace it",
+      "pass": true,
+      "latest": {
+        "mode": "3d",
+        "ready": "true",
+        "open": true,
+        "version": "v0.1.0 • 2026-02-07",
+        "title": "El Exoesqueleto Hidráulico",
+        "description": "De orgánico a industrial. Salida mejorada.",
+        "lang": "es",
+        "viewers": 1,
+        "modelSrc": "/_astro/turtleand-0.1.0.DGI_PJnq.glb",
+        "loaded": true,
+        "dimensions": {"x":2.5464644306772057,"y":1.9770235245363297,"z":4.087862579901586},
+        "rotating": false,
+        "status": "",
+        "canonical": [],
+        "overflow": false,
+        "panelOverflow": false
+      }
+    },
+    {
+      "name": "The selected chapter receives a fresh dwell and the tour continues to the final chapter",
+      "pass": true,
+      "manualDwell": 2666.3999996185303,
+      "trace": {"commits":[{"id":"genesis-shell","index":0,"at":821.5},{"id":"hydraulic-brace","index":4,"at":1055.6000003814697},{"id":"frontier-cartographer","index":5,"at":3722}],"durations":[225],"canonicalFlash":false}
+    },
+    {"name":"The resumed tour only warms the successor of the committed selection","pass":true},
+    {"name":"Narrow Spanish manual selection has no unhandled page errors","pass":true,"errors":[]},
+    {
+      "name": "Reduced motion starts paused at Genesis without a speculative next GLB and without continuous rotation",
+      "pass": true,
+      "held": {
+        "mode": "3d",
+        "ready": "true",
+        "open": true,
+        "version": "v0.0.1 • 2025-03-10",
+        "title": "The Genesis Shell",
+        "description": "The beginning of the journey with innocence and wonder.",
+        "lang": "en",
+        "viewers": 1,
+        "modelSrc": "/_astro/turtleand-0.0.1.Bp4Hjrju.glb",
+        "loaded": true,
+        "dimensions": {"x":2.5464644306772057,"y":1.9644501400804415,"z":4.076017014774765},
+        "rotating": false,
+        "status": "",
+        "canonical": [],
+        "overflow": false,
+        "panelOverflow": false
+      }
+    },
+    {
+      "name": "A failed next model falls back to its own canonical with retry available",
+      "pass": true,
+      "fallback": {
+        "mode": "3d",
+        "ready": "false",
+        "open": true,
+        "version": "v0.0.3 • 2025-05-17",
+        "title": "The Tech Nomad",
+        "description": "A digital adventurer on the move, wearing its interface.",
+        "lang": "en",
+        "viewers": 0,
+        "dimensions": null,
+        "status": "3D is unavailable. The 2D original remains available.",
+        "canonical": [{"index":"2","svg":true,"pose":"rest"}],
+        "overflow": false,
+        "panelOverflow": false
+      }
+    },
+    {
+      "name": "Retry recovers and reduced-motion stage selections cut without restarting automatic motion",
+      "pass": true,
+      "trace": {"commits":[{"id":"genesis-shell","index":0,"at":804.7000002861023},{"id":"tech-nomad","index":2,"at":3938.4000000953674},{"id":"quantum-shell","index":1,"at":4088.5}],"durations":[],"canonicalFlash":true},
+      "last": {
+        "mode": "3d",
+        "ready": "true",
+        "open": true,
+        "version": "v0.0.2 • 2025-04-21",
+        "title": "The Quantum Shell",
+        "description": "Glowing lines hint inner transformation.",
+        "lang": "en",
+        "viewers": 1,
+        "modelSrc": "/_astro/turtleand-0.0.2.C1VN1drL.glb",
+        "loaded": true,
+        "dimensions": {"x":2.5464644306772057,"y":1.9742952004491028,"z":4.08247774463419},
+        "rotating": false,
+        "status": "",
+        "canonical": [],
+        "overflow": false,
+        "panelOverflow": false
+      }
+    },
+    {"name":"Reduced motion and recovery has no unhandled page errors","pass":true,"errors":[]}
+  ],
+  "browser": "159.0.8154.113"
+}

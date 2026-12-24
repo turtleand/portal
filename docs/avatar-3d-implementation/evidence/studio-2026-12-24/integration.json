@@ -1,0 +1,92 @@
+{
+  "task": "Cold Portal startup of v0.1.1. Chrome 159.0.8154.113, ANGLE Metal. Static Astro client on loopback with gzip. Each profile used 3 fresh contexts. 1440×1000 DPR 1 desktop. 390×844 DPR 2 with 10 Mbit/s download, 80 ms latency and 4x CPU throttling. Medians measure the gallery-ready event. Core transfer sums cover GLB, HDR and runtime only.",
+  "baseline": {
+    "desktop": {"clickToReadyMs":145.5,"samples":[1760.2,145.2,145.5],"modelNetworkMs":26.2},
+    "mobile": {"clickToReadyMs":1354.9,"samples":[1470.1,1354.9,1354.1],"modelNetworkMs":1109.3},
+    "bytes": {"glb":{"gzip":839007,"raw":1325496},"hdr":{"gzip":61771,"raw":131121},"js":{"gzip":291816,"raw":1068903}},
+    "coreGzip": 1192594
+  },
+  "sets": {
+    "A": {
+      "direction": "Sunlit",
+      "timing": {
+        "desktop": {"clickToReadyMs":179.7,"samples":[225.9,179.6,179.7],"modelNetworkMs":21.9},
+        "mobile": {"clickToReadyMs":1436.7,"samples":[1447.6,1431.5,1436.7],"modelNetworkMs":1101.7},
+        "bytes": {"glb":{"gzip":857489,"raw":1227352},"hdr":{"gzip":24534,"raw":131121},"js":{"gzip":291816,"raw":1068903}},
+        "coreGzip": 1173839
+      },
+      "source": "ec618d03d9f00d93b403ba0797aade25e578e02591d6133169c575feb6f2b0e4",
+      "vsBaseline": {"desktopMs":34.2,"mobileMs":81.8,"coreGzip":-18755},
+      "filmstripGzip": 90314,
+      "checks": {
+        "profiles": [{"profile":"desktop-en","frames":6,"preOptIn":0,"external":0,"errors":0,"downloads":6,"postCloseViewerCount":0,"closedDrawDelta":0},{"profile":"mobile-es","frames":6,"preOptIn":0,"external":0,"errors":0,"downloads":6,"postCloseViewerCount":0,"closedDrawDelta":0}],
+        "naturalHeadChange": 0.00464,
+        "naturalShellChange": 0.00619,
+        "reducedMotionFrozen": true,
+        "fixedCamera": true,
+        "detailed": [
+          {"version":"v0.0.1","headLiftY":0.04071,"shellLiftY":0.02361,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.3832,1.6999],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.2","headLiftY":0.04071,"shellLiftY":0.02361,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.8,2.1333],"lastSec":2.6,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.3","headLiftY":0.04071,"shellLiftY":0.02361,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.1666,1.4833],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.4","headLiftY":0.04071,"shellLiftY":0.02361,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.9166,2.2333],"lastSec":2.6,"paused":false,"orbitChanged":false}},
+          {"version":"v0.1.0","headLiftY":0.04071,"shellLiftY":0.02361,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.5166,1.8333],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.1.1","headLiftY":0.04071,"shellLiftY":0.02361,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":null,"visibleBlinkTimes":[],"lastSec":0,"paused":true,"orbitChanged":false}}
+        ]
+      }
+    },
+    "B": {
+      "direction": "Wildwood",
+      "timing": {
+        "desktop": {"clickToReadyMs":179.6,"samples":[212,179.6,179.2],"modelNetworkMs":24.6},
+        "mobile": {"clickToReadyMs":1537.1,"samples":[1537.1,1539.1,1523.5],"modelNetworkMs":1187},
+        "bytes": {"glb":{"gzip":960013,"raw":1343744},"hdr":{"gzip":24534,"raw":131121},"js":{"gzip":291816,"raw":1068903}},
+        "coreGzip": 1276363
+      },
+      "source": "106014f3973cb35c7759f75b31f44ca9b2cf410be85ee7a9a41ce07f8d474fc2",
+      "vsBaseline": {"desktopMs":34.1,"mobileMs":182.2,"coreGzip":83769},
+      "filmstripGzip": 90740,
+      "checks": {
+        "profiles": [{"profile":"desktop-en","frames":6,"preOptIn":0,"external":0,"errors":0,"downloads":6,"postCloseViewerCount":0,"closedDrawDelta":0},{"profile":"mobile-es","frames":6,"preOptIn":0,"external":0,"errors":0,"downloads":6,"postCloseViewerCount":0,"closedDrawDelta":0}],
+        "naturalHeadChange": 0.00304,
+        "naturalShellChange": 0.00405,
+        "reducedMotionFrozen": true,
+        "fixedCamera": true,
+        "detailed": [
+          {"version":"v0.0.1","headLiftY":0.01275,"shellLiftY":0.017,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.3833],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.2","headLiftY":0.01275,"shellLiftY":0.017,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.7999],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.3","headLiftY":0.01275,"shellLiftY":0.017,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.1666],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.4","headLiftY":0.01275,"shellLiftY":0.017,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.9166],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.1.0","headLiftY":0.01275,"shellLiftY":0.017,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.5166],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.1.1","headLiftY":0.01275,"shellLiftY":0.017,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":null,"visibleBlinkTimes":[],"lastSec":0,"paused":true,"orbitChanged":false}}
+        ]
+      }
+    },
+    "C": {
+      "direction": "Prism",
+      "timing": {
+        "desktop": {"clickToReadyMs":179,"samples":[178.7,179,179.2],"modelNetworkMs":23.3},
+        "mobile": {"clickToReadyMs":1470.4,"samples":[1470.4,1470.2,1470.9],"modelNetworkMs":1133},
+        "bytes": {"glb":{"gzip":896150,"raw":1284760},"hdr":{"gzip":24534,"raw":131121},"js":{"gzip":291816,"raw":1068903}},
+        "coreGzip": 1212500
+      },
+      "source": "8fb569ad74291f415344be8f1a3bb42e726cc5ed7b11d6e7df1523c4002d8c9b",
+      "vsBaseline": {"desktopMs":33.5,"mobileMs":115.5,"coreGzip":19906},
+      "filmstripGzip": 92144,
+      "checks": {
+        "profiles": [{"profile":"desktop-en","frames":6,"preOptIn":0,"external":0,"errors":0,"downloads":6,"postCloseViewerCount":0,"closedDrawDelta":0},{"profile":"mobile-es","frames":6,"preOptIn":0,"external":0,"errors":0,"downloads":6,"postCloseViewerCount":0,"closedDrawDelta":0}],
+        "naturalHeadChange": 0.00405,
+        "naturalShellChange": 0.00496,
+        "reducedMotionFrozen": true,
+        "fixedCamera": true,
+        "detailed": [
+          {"version":"v0.0.1","headLiftY":0.03521,"shellLiftY":0.02078,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.3833],"lastSec":2.6,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.2","headLiftY":0.03521,"shellLiftY":0.02078,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.8],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.3","headLiftY":0.03521,"shellLiftY":0.02078,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.1666],"lastSec":2.5998,"paused":false,"orbitChanged":false}},
+          {"version":"v0.0.4","headLiftY":0.03521,"shellLiftY":0.02078,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.9166],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.1.0","headLiftY":0.03521,"shellLiftY":0.02078,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":[1,1],"visibleBlinkTimes":[1.5166],"lastSec":2.5999,"paused":false,"orbitChanged":false}},
+          {"version":"v0.1.1","headLiftY":0.03521,"shellLiftY":0.02078,"halfWeights":[0.91,0.92623],"closedWeights":[1,1],"seamDeltaY":0,"live":{"peakEyeWeights":null,"visibleBlinkTimes":[],"lastSec":0,"paused":true,"orbitChanged":false}}
+        ]
+      }
+    }
+  }
+}

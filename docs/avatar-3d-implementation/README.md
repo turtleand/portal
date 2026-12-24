@@ -1,28 +1,28 @@
-# Turtleand 3D gallery
+# Turtleand in 3D
 
-The Portal gallery offers an optional orbitable model for each of the six existing Turtleand stages. The selected concept art informed the editable models. The gallery uses the original SVGs for 2D, the walking poses, and the loading and recovery states.
+All six stages in Portal use **Wildwood**, the second direction in the [studio comparison](evidence/studio-2026-12-24/README.md). The original resting SVGs still define the characters and appear in 2D, during first load and on recovery. Visitors can switch representations at any stage.
 
-| Stage | Direction |
-| --- | --- |
-| v0.0.1 The Genesis Shell | Living Shell |
-| v0.0.2 The Quantum Shell | Illustrated Sculpt |
-| v0.0.3 The Tech Nomad | Illustrated Sculpt |
-| v0.0.4 The Network Visitor | Living Shell |
-| v0.1.0 The Hydraulic Brace | Carved Patina |
-| v0.1.1 The Frontier Cartographer | Living Shell |
+[![Wildwood in the Portal gallery, from Genesis Shell to Frontier Cartographer](evidence/wildwood-2026-12-24/wildwood.webp)](evidence/wildwood-2026-12-24/wildwood.webp)
 
-The models add inset eyes, sculpted lids, closed smiles, grounded feet, flared shell plates, and equipment shaped around the body. Living Shell embeds fine skin relief. Illustrated Sculpt uses smoother surfaces. The Hydraulic Brace crouches lower and uses broader scute bevels. The Cartographer retains both the luminous primary circuitry and a finer route network. The shared studio and responsive camera let visitors see the face and shell together.
+| Stage | Signature view | Detail to check |
+| --- | --- | --- |
+| v0.0.1 The Genesis Shell | Iris | Radial amber pigment, sculpted eyelids and the smile corner |
+| v0.0.2 The Quantum Shell | Core | Green engraved plates above a separate illuminated underside |
+| v0.0.3 The Tech Nomad | Wrist | Rounded bezel, strap and three points of light |
+| v0.0.4 The Network Visitor | Uplink | A lit ring by the cheek and a two-bar wrist terminal |
+| v0.1.0 The Hydraulic Brace | Brace | Reflective pistons above planted, exposed toes |
+| v0.1.1 The Frontier Cartographer | Compass | Gold-rimmed compass, fine routes and the larger cyan traces |
 
-Three.js authors the models offline. The gallery loads model-viewer, the studio HDR, and the selected GLB on 3D opt-in. A model carries its own materials, geometry, rig, Idle clip, and any normal map. English and Spanish visitors use the same models and their localized names, stories, and controls.
+## Interaction
 
-## Verification
+Drag to rotate and use the wheel or pinch to change distance. Try Face, Shell and the signature detail for a held view. Night changes the lighting without resetting the camera. Tap a surface to see Turtleand react. With keyboard focus on the model, use the arrow keys, Enter and Home.
 
-The [desktop opening views](evidence/selected-directions/lineage.webp) and [390px Spanish gallery](evidence/selected-directions/gallery-390-es.webp) show the production-optimized client. Front, side, rear, high and low views were reviewed for each avatar, and fixed-camera captures verified the blink and breath. The real-time materials use shallower grain and simpler contours than the concept images.
+Body returns to the guided tour. A drag or tap gives the visitor time to inspect the model before it advances. A close-up holds the current stage until the visitor returns to Body. The final stage rests. Reduced motion switches to manual navigation and still poses. English and Spanish share the same assets.
 
-The Netlify production build, avatar asset and SVG validators, and eleven structural asset tests passed. The browser matrix passed 372 checks in Chrome, Firefox and WebKit across desktop and 390px, in English and Spanish. Recovery, loading, animation and lifecycle suites passed 81 additional checks. This covered blocked and corrupt assets, graphics context loss, reduced motion, keyboard and touch controls, and a 20-cycle gallery reopen test. The unchanged timed 2D chronology and hung-dependency timeout cases were outside this review. The hidden-document case used a synthetic visibility event in headless Chrome.
+## Rendering and verification
 
-The largest model is 1,325,496 raw bytes, with 53,794 triangles and 27 meshes. The Cartographer transfers 839,007 gzip bytes, up from 623,275 bytes. Across three cold Chrome runs per profile, median click-to-ready was 145 ms desktop and 1,285 ms at 390px with simulated 10 Mbit/s, 80 ms latency and 4× CPU slowdown, compared with 113 ms and 1,103 ms for the previous assets. No 3D resources were requested before opt-in. The browser runs used the production-optimized static client and desktop emulation.
+Portal loads the renderer, selected model and studio environment on 3D opt-in. The active tour can buffer one successor. A single model-viewer instance uses the same framing, lighting, tone mapping and character responses as the studio review. The filmstrip uses transparent WebP previews rendered from each production GLB.
 
-## Reproduce
+The [Wildwood evidence](evidence/wildwood-2026-12-24/README.md) covers the approved files, frame comparisons, pose and orbit checks, browser behavior and measured loading costs. The [asset guide](../avatar-3d-assets.md) and [browser guide](../../scripts/avatar-3d/qa/README.md) explain how to reproduce them.
 
-Reproduce with `npm run generate:avatar-3d`, `npm run validate:avatar-3d`, `npm run test:avatar-3d-assets`, `npm run validate:avatar-evolution`, and `npm run build`. The [asset authoring guide](../avatar-3d-assets.md) and [browser QA guide](../../scripts/avatar-3d/qa/README.md) describe review conditions. Earlier [game art](evidence/game-art/README.md) and [Warm Presence](evidence/warm-presence/README.md) reports measure earlier asset versions.
+Earlier [selected directions](evidence/selected-directions/lineage.webp), [game art](evidence/game-art/README.md) and [Warm Presence](evidence/warm-presence/README.md) captures document prior versions.

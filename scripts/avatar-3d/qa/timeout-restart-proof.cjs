@@ -1,4 +1,3 @@
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const crypto=require('node:crypto');
@@ -11,7 +10,7 @@ fs.mkdirSync(evidence,{recursive:true});
 const report={at:new Date().toISOString(),sourceHash:crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex'),checks:[]};
 const save=()=>fs.writeFileSync(output,JSON.stringify(report,null,2));
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal']});
+  const browser=await (await import('./shared.mjs')).launch('chromium',true);
   for(const name of ['Hung HDR','Hung runtime then late success','Hung runtime then late rejection']){
     const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));

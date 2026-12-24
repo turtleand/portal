@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-24T14:36:40.347Z",
+  "base": "",
+  "label": "wildwood",
+  "sourceHashes": "source.json",
+  "scope": "Targeted 390px horizontal timeline reveal and vertical-scroll preservation. Programmatic activation isolates controller scrolling from browser focus/action auto-scroll.",
+  "checks": [
+    {"name":"en 2d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":275,"buttonRight":319,"railLeft":71,"railRight":319,"scrollLeft":56},
+    {"name":"en 2d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":71,"buttonRight":115,"railLeft":71,"railRight":319,"scrollLeft":0},
+    {"name":"en 2d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":275,"buttonRight":319,"railLeft":71,"railRight":319,"scrollLeft":56},
+    {"name":"en 2d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":71,"buttonRight":115,"railLeft":71,"railRight":319,"scrollLeft":0},
+    {"name":"en 3d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":240.984375,"buttonRight":348.78125,"railLeft":29,"railRight":361,"scrollLeft":379},
+    {"name":"en 3d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":41,"buttonRight":148.796875,"railLeft":29,"railRight":361,"scrollLeft":0},
+    {"name":"en 3d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":240.984375,"buttonRight":348.78125,"railLeft":29,"railRight":361,"scrollLeft":379},
+    {"name":"en 3d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":41,"buttonRight":148.796875,"railLeft":29,"railRight":361,"scrollLeft":0},
+    {"name":"en reopen reveals first marker","pass":true},
+    {"name":"en timeline changes have no page errors","pass":true,"errors":[]},
+    {"name":"es 2d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":275,"buttonRight":319,"railLeft":71,"railRight":319,"scrollLeft":56},
+    {"name":"es 2d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":71,"buttonRight":115,"railLeft":71,"railRight":319,"scrollLeft":0},
+    {"name":"es 2d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":275,"buttonRight":319,"railLeft":71,"railRight":319,"scrollLeft":56},
+    {"name":"es 2d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":100,"scrollTop":100,"selectedVisible":true,"buttonLeft":71,"buttonRight":115,"railLeft":71,"railRight":319,"scrollLeft":0},
+    {"name":"es 3d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":240.984375,"buttonRight":348.78125,"railLeft":29,"railRight":361,"scrollLeft":379},
+    {"name":"es 3d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":41,"buttonRight":148.796875,"railLeft":29,"railRight":361,"scrollLeft":0},
+    {"name":"es 3d v0.1.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":240.984375,"buttonRight":348.78125,"railLeft":29,"railRight":361,"scrollLeft":379},
+    {"name":"es 3d v0.0.1 reveals marker without vertical scroll","pass":true,"initial":0,"scrollTop":0,"selectedVisible":true,"buttonLeft":41,"buttonRight":148.796875,"railLeft":29,"railRight":361,"scrollLeft":0},
+    {"name":"es reopen reveals first marker","pass":true},
+    {"name":"es timeline changes have no page errors","pass":true,"errors":[]}
+  ],
+  "errors": []
+}

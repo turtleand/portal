@@ -1,0 +1,337 @@
+{
+  "units": "Milliseconds from navigation for resource start. Milliseconds from explicit selection for readyMs. Byte counts are transferred gzip payload and decoded bytes.",
+  "timings": {
+    "baseline": [
+      {
+        "profile": "desktop",
+        "run": 0,
+        "readyMs": 1760.1999998092651,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1405.1999998092651,"duration":4.100000381469727,"encoded":61771,"decoded":131121},
+          {"resource":"glb","start":1405.1999998092651,"duration":26.200000286102295,"encoded":839007,"decoded":1325496},
+          {"resource":"js","start":1405.6999998092651,"duration":37.700000286102295,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 1,
+        "readyMs": 145.19999980926514,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":764.5,"duration":3.0999999046325684,"encoded":61771,"decoded":131121},
+          {"resource":"glb","start":764.6999998092651,"duration":24.600000381469727,"encoded":839007,"decoded":1325496},
+          {"resource":"js","start":765.0999999046326,"duration":36.200000286102295,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 2,
+        "readyMs": 145.5,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":736.7000002861023,"duration":3.4000000953674316,"encoded":61771,"decoded":131121},
+          {"resource":"glb","start":736.8000001907349,"duration":26.199999809265137,"encoded":839007,"decoded":1325496},
+          {"resource":"js","start":737.2000002861023,"duration":37.5,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 0,
+        "readyMs": 1470.0999999046326,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1461.5,"duration":236.40000009536743,"encoded":61771,"decoded":131121},
+          {"resource":"glb","start":1462.5999999046326,"duration":1109,"encoded":839007,"decoded":1325496},
+          {"resource":"js","start":1464.2999997138977,"duration":712.6000003814697,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 1,
+        "readyMs": 1354.9000000953674,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [{"resource":"hdr","start":1400.9000000953674,"duration":233.5,"encoded":61771,"decoded":131121},{"resource":"glb","start":1401,"duration":1109.3000001907349,"encoded":839007,"decoded":1325496},{"resource":"js","start":1402.5,"duration":714.0999999046326,"encoded":291816,"decoded":1068903}]
+      },
+      {
+        "profile": "mobile",
+        "run": 2,
+        "readyMs": 1354.0999999046326,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [{"resource":"hdr","start":1400.5,"duration":237.59999990463257,"encoded":61771,"decoded":131121},{"resource":"glb","start":1401.1999998092651,"duration":1110.5,"encoded":839007,"decoded":1325496},{"resource":"js","start":1402.5,"duration":714.4000000953674,"encoded":291816,"decoded":1068903}]
+      }
+    ],
+    "A": [
+      {
+        "profile": "desktop",
+        "run": 0,
+        "readyMs": 225.89999961853027,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":759.8000001907349,"duration":2.3999996185302734,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":759.9000000953674,"duration":22.40000009536743,"encoded":857489,"decoded":1227352},
+          {"resource":"js","start":760.8000001907349,"duration":33.09999990463257,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 1,
+        "readyMs": 179.59999990463257,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":679.3000001907349,"duration":2.0999999046325684,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":679.5,"duration":21.90000009536743,"encoded":857489,"decoded":1227352},
+          {"resource":"js","start":679.7000002861023,"duration":33.89999961853027,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 2,
+        "readyMs": 179.69999980926514,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":672.2000002861023,"duration":2.1999998092651367,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":672.4000000953674,"duration":21.700000286102295,"encoded":857489,"decoded":1227352},
+          {"resource":"js","start":672.7000002861023,"duration":32.5,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 0,
+        "readyMs": 1447.5999999046326,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1384.9000000953674,"duration":172.7999997138977,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1385.1999998092651,"duration":1100.1000003814697,"encoded":857489,"decoded":1227352},
+          {"resource":"js","start":1386.9000000953674,"duration":722.9000000953674,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 1,
+        "readyMs": 1431.5,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1413.9000000953674,"duration":175,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1414.7000002861023,"duration":1101.6999998092651,"encoded":857489,"decoded":1227352},
+          {"resource":"js","start":1416.5999999046326,"duration":721.8000001907349,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 2,
+        "readyMs": 1436.6999998092651,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1400.8999996185303,"duration":175.7000002861023,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1402.0999999046326,"duration":1102.0999999046326,"encoded":857489,"decoded":1227352},
+          {"resource":"js","start":1403.2999997138977,"duration":723,"encoded":291816,"decoded":1068903}
+        ]
+      }
+    ],
+    "B": [
+      {
+        "profile": "desktop",
+        "run": 0,
+        "readyMs": 212,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":655.1999998092651,"duration":5.200000286102295,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":655.2999997138977,"duration":26.200000286102295,"encoded":960013,"decoded":1343744},
+          {"resource":"js","start":655.5999999046326,"duration":37.19999980926514,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 1,
+        "readyMs": 179.59999990463257,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":650.4000000953674,"duration":2.0999999046325684,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":650.5,"duration":24.09999990463257,"encoded":960013,"decoded":1343744},
+          {"resource":"js","start":650.9000000953674,"duration":35.69999980926514,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 2,
+        "readyMs": 179.2000002861023,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":670,"duration":2.4000000953674316,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":670.1000003814697,"duration":24.59999990463257,"encoded":960013,"decoded":1343744},
+          {"resource":"js","start":670.4000000953674,"duration":36.90000009536743,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 0,
+        "readyMs": 1537.0999999046326,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [{"resource":"hdr","start":1401.4000000953674,"duration":176.59999990463257,"encoded":24534,"decoded":131121},{"resource":"glb","start":1401.5,"duration":1187,"encoded":960013,"decoded":1343744},{"resource":"js","start":1403.5,"duration":725.5,"encoded":291816,"decoded":1068903}]
+      },
+      {
+        "profile": "mobile",
+        "run": 1,
+        "readyMs": 1539.0999999046326,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1404.4000000953674,"duration":175.19999980926514,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1405,"duration":1185.0999999046326,"encoded":960013,"decoded":1343744},
+          {"resource":"js","start":1406.1999998092651,"duration":723.1000003814697,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 2,
+        "readyMs": 1523.5,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1383.1000003814697,"duration":176.7999997138977,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1383.2000002861023,"duration":1187,"encoded":960013,"decoded":1343744},
+          {"resource":"js","start":1385.2000002861023,"duration":725.4000000953674,"encoded":291816,"decoded":1068903}
+        ]
+      }
+    ],
+    "C": [
+      {
+        "profile": "desktop",
+        "run": 0,
+        "readyMs": 178.69999980926514,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":669.6999998092651,"duration":2.4000000953674316,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":669.7999997138977,"duration":23.300000190734863,"encoded":896150,"decoded":1284760},
+          {"resource":"js","start":670.1999998092651,"duration":34.59999990463257,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 1,
+        "readyMs": 179,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":665.6000003814697,"duration":1.8999996185302734,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":665.6000003814697,"duration":22.899999618530273,"encoded":896150,"decoded":1284760},
+          {"resource":"js","start":666.2000002861023,"duration":34.40000009536743,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "desktop",
+        "run": 2,
+        "readyMs": 179.2000002861023,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":660.3000001907349,"duration":2.4000000953674316,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":660.3000001907349,"duration":23.699999809265137,"encoded":896150,"decoded":1284760},
+          {"resource":"js","start":660.8000001907349,"duration":34.69999980926514,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 0,
+        "readyMs": 1470.4000000953674,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1406.9000000953674,"duration":173.2999997138977,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1407.7999997138977,"duration":1132.5,"encoded":896150,"decoded":1284760},
+          {"resource":"js","start":1409.7999997138977,"duration":722.5,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 1,
+        "readyMs": 1470.2000002861023,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1402.3000001907349,"duration":173.59999990463257,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1402.8000001907349,"duration":1133,"encoded":896150,"decoded":1284760},
+          {"resource":"js","start":1405,"duration":725.1999998092651,"encoded":291816,"decoded":1068903}
+        ]
+      },
+      {
+        "profile": "mobile",
+        "run": 2,
+        "readyMs": 1470.9000000953674,
+        "before": [],
+        "errors": [],
+        "clips": ["Idle"],
+        "overflow": false,
+        "resources": [
+          {"resource":"hdr","start":1403.0999999046326,"duration":176.5,"encoded":24534,"decoded":131121},
+          {"resource":"glb","start":1403.8000001907349,"duration":1136.0999999046326,"encoded":896150,"decoded":1284760},
+          {"resource":"js","start":1405.4000000953674,"duration":727.6999998092651,"encoded":291816,"decoded":1068903}
+        ]
+      }
+    ]
+  }
+}

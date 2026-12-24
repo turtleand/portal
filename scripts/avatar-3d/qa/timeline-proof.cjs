@@ -1,10 +1,10 @@
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');const assert=require('node:assert/strict');const fs=require('node:fs');const crypto=require('node:crypto');const path=require('node:path');
+const assert=require('node:assert/strict');const fs=require('node:fs');const crypto=require('node:crypto');const path=require('node:path');
 const base=process.env.PORTAL_QA_BASE_URL || 'http://127.0.0.1:4391';
 const evidence=process.env.PORTAL_QA_EVIDENCE || 'docs/avatar-3d-implementation/evidence';
 const output=path.join(evidence,(process.env.PORTAL_QA_LABEL || 'release')+'-timeline-proof.json');
 fs.mkdirSync(evidence,{recursive:true});
 const report={at:new Date().toISOString(),sourceHash:crypto.createHash('sha256').update(fs.readFileSync('src/components/avatar/evolution-controller.js')).digest('hex'),checks:[]};
-(async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal']});
+(async()=>{const b=await (await import('./shared.mjs')).launch('chromium',true);
 for(const lang of ['en','es']){const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(`${base}/?lang=${lang}`);await p.locator('[data-open-avatar-gallery]').first().click();await p.locator('[data-evolution-loading][hidden]').waitFor({state:'attached'});await p.waitForTimeout(150);
 const state=()=>p.evaluate(()=>{
   const dimensional=document.querySelector('[data-avatar-evolution]').dataset.representation==='3d';

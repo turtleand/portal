@@ -1,0 +1,35 @@
+{
+  "browser": "159.0.8154.113",
+  "muted": true,
+  "checks": [
+    "Reduced motion settles to zero WebGL submissions",
+    "Keyboard orbit, mouse drag, wheel zoom and reset with motion paused",
+    "Body, portrait, shell and twilight lighting",
+    "Six distinct detail cameras and matching vector close-ups work with motion stopped",
+    "All six stages, solo reference comparisons and byte-identical GLB downloads",
+    "Selection review, language change and clipboard success and denial paths",
+    "The detail button activates a synchronized response with motion on",
+    "Opening picks stops WebGL submissions",
+    "Animation, face and shell reactions, turntable and stable render targets",
+    "Pause settles to zero WebGL submissions",
+    "A live reduced-motion change stops the turntable and animation",
+    "Rapid stage changes keep the latest selection and do not accumulate GL buffers or textures on repeat tours",
+    "Context loss stops rendering and shows static candidates",
+    "All 24 Spanish mobile tabs including all six drawings",
+    "Mobile 2D inspection suspends the live viewer",
+    "Touch orbit and pinch zoom work while automatic motion is off",
+    "A simulated slow display reduces live resolution and restores full detail on pause with stable resources",
+    "All 18 WebGL-disabled posters, picks and model download",
+    "No remote requests or page errors"
+  ],
+  "revisitCounters": [
+    {
+      "textures": 46,
+      "buffers": 499
+    },
+    {
+      "textures": 46,
+      "buffers": 499
+    }
+  ]
+}

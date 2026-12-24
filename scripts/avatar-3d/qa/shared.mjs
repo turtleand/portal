@@ -34,16 +34,42 @@ export async function launch(name, performance = false) {
     options.args = ['--no-sandbox'];
   } else if (name === 'chromium' && (performance || process.env.PORTAL_QA_CHROME === '1')) {
     options.channel = 'chrome';
-    options.args = ['--use-angle=metal'];
+    if (process.platform === 'darwin') options.args = ['--use-angle=metal'];
   }
   if (name === 'chromium' && process.env.PORTAL_QA_SOFTWARE_GL === '1') {
-    options.args = [...(options.args || []), '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+    options.args = [...(options.args || []).filter(arg => !arg.startsWith('--use-angle=')), '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
   }
-  return api[name].launch(options);
+  if (name !== 'chromium') return api[name].launch(options);
+  options.args = [...(options.args || []), '--mute-audio', '--enable-automation'];
+  const browser = await api.chromium.launch(options);
+  try {
+    const cdp = await browser.newBrowserCDPSession();
+    const command = await cdp.send('Browser.getBrowserCommandLine');
+    await cdp.detach();
+    if (!command.arguments.includes('--mute-audio')) throw Error('Expected a silent Chromium session');
+    return browser;
+  } catch (error) {
+    await browser.close();
+    throw error;
+  }
 }
 export async function sourceHashes() {
   const sourceRoot=process.env.PORTAL_QA_SOURCE_ROOT || repo;
-  const files = ['scripts/avatar-3d/build-models.cjs', 'scripts/avatar-3d/build-environments.cjs', 'scripts/avatar-3d/art-surfaces.cjs', 'scripts/avatar-3d/art-anatomy.cjs', 'scripts/avatar-3d/art-shell.cjs', 'scripts/avatar-3d/art-hardware.cjs', 'scripts/avatar-3d/directions.json', 'src/components/avatar/three-d-controller.js', 'src/components/avatar/evolution-controller.js', 'src/components/avatar/AnimatedAvatarGallery.astro', 'src/components/avatar/modal-controller.js', 'src/data/avatar3d.ts', 'src/data/avatarVersions.json', 'src/content/i18n/en.json', 'src/content/i18n/es.json', 'package-lock.json', 'src/images/avatar/3d/warm.hdr'];
+  const files = [
+    'scripts/avatar-3d/build-models.cjs', 'scripts/avatar-3d/build-environments.cjs',
+    'scripts/avatar-3d/directions.json', 'scripts/avatar-3d/inventory.json',
+    'src/components/avatar/three-d-controller.js', 'src/components/avatar/wildwood-model-viewer.js',
+    'src/components/avatar/evolution-controller.js', 'src/components/avatar/AnimatedAvatarGallery.astro',
+    'src/components/avatar/modal-controller.js', 'src/components/avatar/AvatarGalleryModal.astro',
+    'src/data/avatar3d.ts', 'src/data/avatarVersions.json', 'src/content/i18n/en.json',
+    'src/content/i18n/es.json', 'package.json', 'package-lock.json', 'src/images/avatar/3d/warm.hdr',
+  ];
+  for (const folder of ['src/components/avatar/studio', 'scripts/avatar-3d/studio']) {
+    const names = await fs.readdir(path.join(sourceRoot, folder)).catch(() => []);
+    for (const name of names.sort()) {
+      if (/\.[cm]?js$/.test(name)) files.push(folder + '/' + name);
+    }
+  }
   for (const stage of manifest) {
     const filename = `turtleand-${stage.version.slice(1)}`;
     files.push(`src/images/avatar/3d/${filename}.glb`, `src/images/avatar/3d-thumbnails/${filename}.webp`);
